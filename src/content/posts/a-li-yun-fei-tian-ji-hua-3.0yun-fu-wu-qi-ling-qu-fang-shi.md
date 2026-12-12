@@ -14,7 +14,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/a-li-yun-fei-tian-ji-hua-3.0yun-
 
 <article id="content"><p><span>本文共497个字</span></p>
 <p><span>阿里云最近可以白嫖云服务器，配置也不错2核2G，带宽1Mbps，40G云盘。</span></p>
-<p><span><img src="/images/1a9ad020da9137e46ee8.png" alt="image-20230926195638956" width="2877" height="1340" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/1a9ad020da9137e46ee8.png" alt="阿里云学生权益页列出云服务器配置和不同领取时长" width="2877" height="1340" loading="lazy" decoding="async"></span></p>
 <h3 id="heading-1"><span>申请步骤</span></h3>
 <p><span>一共就两步。</span></p>
 <ol>

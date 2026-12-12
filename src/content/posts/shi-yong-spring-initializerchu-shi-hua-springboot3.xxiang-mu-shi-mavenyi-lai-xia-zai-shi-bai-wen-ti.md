@@ -20,7 +20,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/shi-yong-spring-initializerchu-s
 后来在网上搜各种解决方案，有说springboot版本太高降一下版本、清idea缓存、删除本地仓库里面的依赖、配置ssl，都没有解决。后来发现ssl是要配的，但是是配置到下面这里
 <pre><code class="language-java">-Dmaven.wagon.http.ssl.insecure=true -Dmaven.wagon.http.ssl.allowall=true -Dmaven.wagon.http.ssl.ignore.validity.dates=true -DarchetypeCatalog=internal 
 </code></pre>
-<img src="/images/3500094aecb96ba706ae.png" alt="image-20231209185902606" width="1846" height="1454" loading="lazy" decoding="async">
+<img src="/images/3500094aecb96ba706ae.png" alt="开发工具的 Maven 导入设置页，红框标出导入器的虚拟机选项" width="1846" height="1454" loading="lazy" decoding="async">
 
 再重新构建就可以了
 

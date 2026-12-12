@@ -25,8 +25,8 @@ sourceUrl: "https://www.bugdesigner.cn/archives/mou-lian-tong-ni-xiang-fu-shu-ju
 </thead>
 <tbody>
 <tr>
-<td><span><span><img src="/images/36e5d6c9acc143c8e8ad.jpg" alt="cc16b2c880d14f3d27144d6a2283e79" width="1080" height="2408" loading="lazy" decoding="async"></span></span></td>
-<td><span><span><img src="/images/25737e0aeca299d38f0c.jpg" alt="aaf98fcc1d6b50fa5e096dd614fab60" width="1080" height="2408" loading="lazy" decoding="async"></span></span></td>
+<td><span><span><img src="/images/36e5d6c9acc143c8e8ad.jpg" alt="2021 年度游戏订单回顾，卡片列出全年接单情况" width="1080" height="2408" loading="lazy" decoding="async"></span></span></td>
+<td><span><span><img src="/images/25737e0aeca299d38f0c.jpg" alt="游戏订单年度报告的分享海报和统计摘要" width="1080" height="2408" loading="lazy" decoding="async"></span></span></td>
 </tr>
 </tbody>
 </table>
@@ -231,23 +231,23 @@ class MyDatabase:
 <h3 id="heading-7">关于对英雄的分析结果</h3>
 最受老板欢迎的10个英雄，瑶瑶公主居然才第8，你敢信？！！！
 
-<img src="/images/1efd20632bef50cb39bb.png" alt="image-20240101213204516" width="1200" height="600" loading="lazy" decoding="async">
+<img src="/images/1efd20632bef50cb39bb.png" alt="最受欢迎的十个英雄按订单数排列，前两名分别有 303 单和 256 单" width="1200" height="600" loading="lazy" decoding="async">
 
 每单平均价格最高的几个英雄
 
 老虎最高是没啥悬念的，让我没想到的是瑶瑶公主，朵莉亚居然都没上榜，镜第9名......。我猜测可能有人发了国服单一下子就把价格拉上去了？
 
-<img src="/images/1975e993fff4ed065321.png" alt="image-20240101213416479" width="1200" height="800" loading="lazy" decoding="async">
+<img src="/images/1975e993fff4ed065321.png" alt="每单平均价格最高的十个英雄及其均价对比" width="1200" height="800" loading="lazy" decoding="async">
 <h3 id="heading-8">关于对所有订单的分析结果</h3>
 样本数：<strong>11364</strong>个
 <h4 id="heading-9">游戏大区分布</h4>
 还是安q傲立群雄，不过安卓微信居然才12.6%。安卓苹果也算是两足鼎立了。
 
-<img src="/images/31113d535dfd083b2d23.png" alt="image-20240101213542268" width="1000" height="800" loading="lazy" decoding="async">
+<img src="/images/31113d535dfd083b2d23.png" alt="游戏大区订单占比中，安卓 QQ 区最多，约占 42%" width="1000" height="800" loading="lazy" decoding="async">
 <h4 id="heading-10">发单者和订单数的相关关系</h4>
 这个图很明了了，0.5%的发单者发了50%的单子。我看了排名前几个的，第一个好像是淘宝来的，一共就一万多个单子，他发了1000多个。各种中间商抽成，真的比我国贫富差距还抽象啊
 
-<img src="/images/321ca6accdd5eec424cd.png" alt="image-20240101213717192" width="1000" height="600" loading="lazy" decoding="async">
+<img src="/images/321ca6accdd5eec424cd.png" alt="不同发单者群体的订单占比，随统计范围扩大逐步上升" width="1000" height="600" loading="lazy" decoding="async">
 <h4 id="heading-11">价格等的描述性统计</h4>
 简单分析一下下面的图：
 <ul>
@@ -256,7 +256,7 @@ class MyDatabase:
 <li>保证金方面，都没有太大的浮动。一般发单者也是喜欢设置两个保证金为差不多的价格</li>
 <li>时间限制方面，平均是在65个小时，上四分位数是72个小时，这个东西我们代练一般也不太看重。</li>
 </ul>
-<img src="/images/d43c93f97731d2a791ea.png" alt="image-20240101213921817" width="1400" height="1000" loading="lazy" decoding="async">
+<img src="/images/d43c93f97731d2a791ea.png" alt="订单价格、保证金等四项指标的均值、标准差和分位数对比" width="1400" height="1000" loading="lazy" decoding="async">
 <h4 id="heading-12">每个段位的价格问题</h4>
 参与统计的数据集是一万一千多个，还是非常有参考价值的。
 <ul>
@@ -269,7 +269,7 @@ class MyDatabase:
 <li>一个是因为我为了保证结果的准确性是使用正则提取这些星数的，只有符合我的标题格式的要求，我才会提取这个星数来计算平均价格。<code>宁可放过一千，不会错杀一个</code></li>
 <li>还有就是我只是提取<strong>固定区间</strong>的数据，比如说有个单子是1-50星的，这个时候计算平均值时候你说把他放在哪个区间里面，所以我就把他舍去了。</li>
 </ol>
-<img src="/images/4e141f3aed11991c91b4.png" alt="image-20240101215600030" width="1270" height="821" loading="lazy" decoding="async">
+<img src="/images/4e141f3aed11991c91b4.png" alt="按段位及积分区间分组的订单数量与平均价格统计" width="1270" height="821" loading="lazy" decoding="async">
 <h2 id="heading-13">写在后面</h2>
 真的，<strong>做正确的事比正确的做事更重要</strong>。永远都是<strong>选择大于努力</strong>。21年时候随便接个1500的单子一把都10块钱，再看看现在，还好王者荣耀代练我跑路跑的快。
 

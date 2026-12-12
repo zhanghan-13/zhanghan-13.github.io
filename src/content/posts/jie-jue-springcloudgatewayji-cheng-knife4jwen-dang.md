@@ -64,7 +64,7 @@ if (path.contains("/v3/api-docs")) {
     return chain.filter(modifiedExchange);
 }</code></pre>
 <p>最后大功告成</p>
-<img src="/images/7032245ac55c497added.png" alt="image-20240504194210015" width="2880" height="1630" loading="lazy" decoding="async">
+<img src="/images/7032245ac55c497added.png" alt="Knife4j 文档首页左侧显示服务分组和接口列表，右侧显示 OpenAPI 信息" width="2880" height="1630" loading="lazy" decoding="async">
 <h2 id="heading-5">PS</h2>
 <p>可能有些同学有自定义组的需求，我也试过了，感觉<strong>自己用的话比较鸡肋</strong>，具体就是配置式的话就是这样</p>
 <pre><code class="language-yaml"># springdoc-openapi项目配置

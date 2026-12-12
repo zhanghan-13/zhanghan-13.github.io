@@ -15,7 +15,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/yi-ge-wen-zhang-jie-jue-suo-you-
 <article id="content"><h2 id="heading-1">idea让我迷惑的操作</h2>
 <p>​       最近遇到了一个神奇的bug，idea添加文件会问你要不要添加到git仓库，如果你不添加，这个是一个颜色是忽略的颜色。但是我又想添加进去了，这个时候你单独添加一个文件是可以的，但是右键添加整个文件夹却不行，接下来先说我的问题的解决：</p>
 <p><strong>原理</strong>：idea你不添加到git里面会默认往 <code>.git/info/exclude</code>文件里面写入一个记录，类似这样的，这就解释了我们add时候为什么不能一起add，因为他添加记录的时候是一条一条添加的。因此找到这个文件，把里面的内容删了就可以一起添加了。</p>
-<p><img src="/images/096b9e0260c5080dae42.png" alt="image-20240514212428832" width="1740" height="337" loading="lazy" decoding="async"></p>
+<p><img src="/images/096b9e0260c5080dae42.png" alt="Git 仓库的本地排除规则文件，注释下方添加了需要忽略的文件路径" width="1740" height="337" loading="lazy" decoding="async"></p>
 <blockquote>
 <p>ps：我当时迷惑了好久，为什么.gitignore里面没有这个忽略的记录，原来被idea这小子写到这里面去了</p>
 </blockquote>

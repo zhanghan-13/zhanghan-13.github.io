@@ -72,11 +72,11 @@ docker ps
 
 登录进阿里云官网，直接在搜索栏搜容器镜像服务，如下图
 
-<img src="/images/2ffa857954eda41314eb.png" alt="image-20231010191925485" width="2864" height="1556" loading="lazy" decoding="async">
+<img src="/images/2ffa857954eda41314eb.png" alt="阿里云控制台中搜索容器镜像服务，搜索结果显示对应入口" width="2864" height="1556" loading="lazy" decoding="async">
 
 进入以后直接找到镜像加速器，复制加速器地址
 
-<img src="/images/5716a0f67800f02a4f69.png" alt="image-20231011172234786" width="2880" height="1562" loading="lazy" decoding="async">
+<img src="/images/5716a0f67800f02a4f69.png" alt="容器镜像服务的镜像加速器页面，列出加速地址和各系统的配置说明" width="2880" height="1562" loading="lazy" decoding="async">
 
 然后修改下面的registry-mirrors。
 <pre><code class="language-shell"># 创建目录,-p代表递归创建
@@ -114,7 +114,7 @@ systemctl restart docker
 </code></pre>
 运行完成有一个容器号就代表成功了，如下图：
 
-<img src="/images/1b6c494d9680d5888381.png" alt="image-20231010194744480" width="986" height="171" loading="lazy" decoding="async">
+<img src="/images/1b6c494d9680d5888381.png" alt="终端启动 MySQL 容器并返回容器 ID" width="986" height="171" loading="lazy" decoding="async">
 
 如果需要查看初始化的数据是否成功，可以使用下面的命令进入docker容器，登录进数据库验证
 <pre><code class="language-shell">docker exec -it mysql bash

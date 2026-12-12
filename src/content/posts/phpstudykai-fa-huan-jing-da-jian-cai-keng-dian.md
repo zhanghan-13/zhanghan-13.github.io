@@ -21,18 +21,18 @@ sourceUrl: "https://www.bugdesigner.cn/archives/phpstudykai-fa-huan-jing-da-jian
 <p><span>windows查看端口占用的命令：</span><span><code>netstat -ano | findstr 9000</code></span></p>
 <p><span>杀死指定进程的命令：</span><span><code>taskkill /pid 进程ID -t -f</code></span></p>
 <p><span>更新DNS缓存：</span><span><code>ipconfig/flushdns</code></span></p>
-<p><span><img src="/images/cf25a629e21ecfd1a04d.png" alt="image-20231028234455069" width="1992" height="1455" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/cf25a629e21ecfd1a04d.png" alt="PhpStorm 的 PHP 调试设置页，Xdebug 调试端口为 9003" width="1992" height="1455" loading="lazy" decoding="async"></span></p>
 <h3 id="heading-4"><span>提示nginx启动不成功</span></h3>
 <p><span>这个提示一般是你安装的路径存在空格，这点在小皮的txt文件上面写了，但是可能有同学跟我一样，没有仔细看，习惯性装到D盘Program Files文件夹下。结果还得删了重装一下。</span></p>
 <h3 id="heading-5"><span>MySQL冲突问题</span></h3>
 <p><span>本机已经有MySQL了，一般我们都设置了mysql开机自启服务，这个时候一启动端口肯定冲突，因此改一下默认端口号就可以了。如下图。</span></p>
-<p><span><img src="/images/a942f332b62d18e06914.png" alt="image-20231028234940777" width="916" height="918" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/a942f332b62d18e06914.png" alt="phpStudy 的 MySQL 设置页，端口已改为 3307" width="916" height="918" loading="lazy" decoding="async"></span></p>
 <h3 id="heading-6"><span>杂篇</span></h3>
 <p><span>最后可能出问题的点可能在nginx网站目录的配置，这个可以直接放在phpstudy里面的WWW目录下，也可自己新建目录。</span></p>
-<p><span><img src="/images/3077e88ce0acbe7cd8b5.png" alt="image-20231028235148657" width="920" height="930" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/3077e88ce0acbe7cd8b5.png" alt="Nginx 设置页的默认首页、网站目录和端口选项" width="920" height="930" loading="lazy" decoding="async"></span></p>
 <p><span>安装了小皮就用这个创建网站还是挺方便的，图形化点两下，它自动给你改这个目录下面的配置文件</span><span><code>C:\Windows\System32\drivers\etc\hosts</code></span><span>，nginx的conf文件帮你改好，php-cgi.exe的location块也配好了。</span></p>
-<p><span><img src="/images/7d21e008e47c1125989f.png" alt="image-20231028235730020" width="1380" height="1137" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/7d21e008e47c1125989f.png" alt="Nginx 配置中站点根目录、错误页及 PHP 请求处理部分" width="1380" height="1137" loading="lazy" decoding="async"></span></p>
 <p><span><strong><span>最后在phpstorm里面的配置</span></strong></span><span>：想运行虚拟域名也很简单，1：配置php.exe的路径。2：打开设置部署应用一下就可以运行了。部署设置如下</span></p>
-<p><span><img src="/images/796fe2a8594b2489a7c8.png" alt="image-20231029000744429" width="1976" height="1451" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/796fe2a8594b2489a7c8.png" alt="PhpStorm 部署设置中已填写项目目录和 Web 服务器地址，右下角标出应用按钮" width="1976" height="1451" loading="lazy" decoding="async"></span></p>
 <p><span>至此，我们就可以愉快的开始我们php的开发了???</span></p>
 </article>

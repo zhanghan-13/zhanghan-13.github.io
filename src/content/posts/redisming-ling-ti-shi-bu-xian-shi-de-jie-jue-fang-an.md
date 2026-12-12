@@ -26,7 +26,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/redisming-ling-ti-shi-bu-xian-sh
 
 安装完毕以后进入<code>/usr/local/bin</code>目录下查看是否安装成功。如下图，就是安装成功了
 
-<img src="/images/38c68be84e27e99d03b5.png" alt="image-20231004124159846" width="2371" height="1482" loading="lazy" decoding="async">
+<img src="/images/38c68be84e27e99d03b5.png" alt="安装后的 /usr/local/bin 目录包含 redis-cli、redis-server 等六个 Redis 程序" width="2371" height="1482" loading="lazy" decoding="async">
 
 安装成功以后。需要自己配置一个redis.conf这个配置文件。这里如果是个人学习的话改下面这几个方面就可以了(使用自己的远程终端工具可以打开文件ctrl+f搜索，当然也可以使用linux的vim编辑器，普通模式下按<code>/</code>这个就可以搜索了)
 <ol>
@@ -44,6 +44,6 @@ sourceUrl: "https://www.bugdesigner.cn/archives/redisming-ling-ti-shi-bu-xian-sh
 
 最后效果如图
 
-<img src="/images/0ab0528757c1dddce044.png" alt="image-20231004125929183" width="2371" height="1482" loading="lazy" decoding="async">
+<img src="/images/0ab0528757c1dddce044.png" alt="Redis 客户端输入 SET 命令后显示键、值和可选参数的提示" width="2371" height="1482" loading="lazy" decoding="async">
 
  </article>

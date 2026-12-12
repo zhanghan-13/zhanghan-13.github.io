@@ -48,7 +48,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/soloya-tai-sai-guo-er-he-mathorc
 </ul>
 <p><span>我记得当时应该是这么解决的，后来莫名其妙还有几行数据没写进去，我就直接瞎编了几行。（从入门到放弃，从瞎编到获奖?）</span></p>
 <p><span> 这是我最后一天跑的截图</span></p>
-<p><span><img src="/images/960201f437b113a3d4f7.jpg" alt="4b3dd0801dbf45bd23d0c803579d365" width="2880" height="1800" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/960201f437b113a3d4f7.jpg" alt="比赛截止前的模型训练界面，任务管理器显示 PyCharm 的资源占用，系统内存使用率达 99%" width="2880" height="1800" loading="lazy" decoding="async"></span></p>
 <p><span>没错，11月3号晚上8点截止，凌晨两点的时候我还在优化模型，这个时候我论文一个字还没写，但是所幸需要的图都在求解过程中基本画好了。最后一夜没睡，然后白天还有课，我就直接带着我的电脑在web课上开始猛补论文。</span></p>
 <blockquote>
 <p><span>在此感谢我的web老师???，虽然说不确定是不是世界上最好的老师，但是他的教学方式和期末评分真的是我遇到的我们学校的最好的老师，不是所谓的“混日子型教学”，期末不会刻意不给满分，不会压分（横向对比21年中南大学，甚至现在仍然存在的很多大学要求学生成绩符合正态分布的管理层）。</span></p>

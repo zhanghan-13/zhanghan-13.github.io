@@ -182,6 +182,11 @@ for (const { data, body } of published) {
   const originalImages = source('img').toArray().map(node => source(node).attr('src'))
   const generatedImages = article.find('img').toArray().map(node => $(node).attr('src'))
   assert(JSON.stringify(originalImages) === JSON.stringify(generatedImages), `${pathname}: legacy image references changed during build`)
+  article.find('img').each((index, image) => {
+    const description = $(image).attr('alt')?.trim()
+    assert(description && !/^(?:image-\d+|[a-f\d]{32})$/i.test(description),
+      `${pathname}: expected descriptive text for legacy illustration ${index + 1}`)
+  })
   legacyImages += originalImages.length
   legacyCodeBlocks += originalCode.length
 }

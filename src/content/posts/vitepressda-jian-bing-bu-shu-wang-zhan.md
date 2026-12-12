@@ -26,7 +26,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/vitepressda-jian-bing-bu-shu-wan
 </ol>
 <p>为什么说不要用最新版本，首先版本发布的最新，很多问题网上根本没有解决方案，特别是对于比较小众的开源项目。问GPT的话它的知识库都没更新到最新，也没法解决。至于github的issue区也只能碰运气。</p>
 <p>到最后遇到问题你只能提issue，这个时候就得看负责维护这个项目团队的积极性了，vitepress团队还是很奈斯的，我今天两点提了个issue8分钟就回复了，也得益于美国跟咱这边有时差。</p>
-<p><img src="/images/71520bc66daf010a1d68.png" alt="image-20240108185018057" width="2038" height="1367" loading="lazy" decoding="async"></p>
+<p><img src="/images/71520bc66daf010a1d68.png" alt="VitePress 维护者在 GitHub 回复，侧边目录由 themeConfig.outline 控制，markdown.toc 用于文内目录" width="2038" height="1367" loading="lazy" decoding="async"></p>
 <h2 id="heading-2">创建项目</h2>
 <p>话不多说，接下来开始我们的搭建步骤。对于开源项目，肯定是直接看官网和一些最佳实践了。</p>
 <p>vitepress官网地址：<a href="https://vitepress.dev/" target="_blank" rel="noopener noreferrer">https://vitepress.dev/</a></p>
@@ -54,7 +54,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/vitepressda-jian-bing-bu-shu-wan
 <p>是否添加脚本到package.json，这个还是需要的，启动命令，打包命令这些都得用</p>
 </li>
 </ul>
-<img src="/images/0dd162479b83a961ee06.png" alt="image-20240108190215775" width="2106" height="914" loading="lazy" decoding="async">
+<img src="/images/0dd162479b83a961ee06.png" alt="VitePress 初始化向导依次询问项目位置、站名、描述、主题和启动脚本" width="2106" height="914" loading="lazy" decoding="async">
 <p>初始化成功后，使用vscode或webstorm打开文件夹，会看到这样一个目录。接下来简单介绍一下每个文件的含义</p>
 <ul>
 <li>.vitepress，最核心的目录，</li>
@@ -65,36 +65,36 @@ sourceUrl: "https://www.bugdesigner.cn/archives/vitepressda-jian-bing-bu-shu-wan
 <li>index.md。主页相关</li>
 <li>package.json和pnpm-lock.yml。包管理工具需要用的</li>
 </ul>
-<p><img src="/images/8e88afde88ac047bed93.png" alt="image-20240108190658316" width="589" height="529" loading="lazy" decoding="async"></p>
+<p><img src="/images/8e88afde88ac047bed93.png" alt="初始化生成的目录包含 .vitepress 配置、主题、首页和两篇示例文档" width="589" height="529" loading="lazy" decoding="async"></p>
 <p><strong>启动项目</strong></p>
 <pre><code class="language-sh">pnpm run docs:dev</code></pre>
 <p>打开，看到这个，说明初始化成功</p>
-<p><img src="/images/5d90a86bb8c4978fa7b7.png" alt="image-20240108191252240" width="2864" height="1556" loading="lazy" decoding="async"></p>
+<p><img src="/images/5d90a86bb8c4978fa7b7.png" alt="本地运行后的默认首页，上方为项目名称和两个按钮，下方是三栏功能介绍" width="2864" height="1556" loading="lazy" decoding="async"></p>
 <h2 id="heading-3">自定义配置</h2>
 <h3 id="heading-4">美化主页</h3>
 <p>对于主页，我们自定义的内容有哪些？如下图，8个地方可以自定义。接下来就一一叙述这8个地方怎么自定义的。</p>
-<p><img src="/images/55efa22987e820501104.png" alt="image-20240108191730006" width="2880" height="1552" loading="lazy" decoding="async"></p>
+<p><img src="/images/55efa22987e820501104.png" alt="默认首页中用数字标出的八处可定制区域，包括站名、标题、按钮、功能和导航" width="2880" height="1552" loading="lazy" decoding="async"></p>
 <p>忘记了还有个页脚：</p>
-<p><img src="/images/938c03cf0a7cd785210f.png" alt="image-20240110033048297" width="2863" height="173" loading="lazy" decoding="async"></p>
+<p><img src="/images/938c03cf0a7cd785210f.png" alt="第九处可定制区域是页面底部居中的版权信息" width="2863" height="173" loading="lazy" decoding="async"></p>
 <p>9这个是直接配置footer，在<code>config.mjs defineConfig themeConfig</code>下面配置就可以了</p>
-<p><img src="/images/90ae2c038815b72b24a1.png" alt="image-20240110033147092" width="924" height="170" loading="lazy" decoding="async"></p>
+<p><img src="/images/90ae2c038815b72b24a1.png" alt="主题配置中使用 footer 的 copyright 字段设置页脚文字" width="924" height="170" loading="lazy" decoding="async"></p>
 <p>2-6是在index.md文件中自定义的。简单介绍一下对应关系</p>
 <p><code>name&lt;==&gt;2</code> <code>text&lt;==&gt;3</code> <code>tagline&lt;==&gt;4</code> <code>actions&lt;==&gt;5</code> <code>features&lt;==&gt;6</code></p>
 <p>需要说明的是，对于5这两个按钮，是可以跳转的，<strong>link指定路径</strong>，比如/api-example就是在项目根目录下找api-example.md这个文件  </p>
-<img src="/images/998ffe8204dd27835de4.png" alt="image-20240108192410028" width="1108" height="1150" loading="lazy" decoding="async">
+<img src="/images/998ffe8204dd27835de4.png" alt="首页 index.md 中配置主标题、副标题、按钮和特色内容的区域" width="1108" height="1150" loading="lazy" decoding="async">
 <p>修改后的页面如下：</p>
-<p><img src="/images/6512b8569ba13ac22afd.png" alt="image-20240108192848790" width="2860" height="1144" loading="lazy" decoding="async"></p>
+<p><img src="/images/6512b8569ba13ac22afd.png" alt="修改首页文案后的预览，标题和按钮已换成中文" width="2860" height="1144" loading="lazy" decoding="async"></p>
 <p>1、7、8这三个配置是在config.mjs中配置的</p>
 <p>其中，title对应1，nav对应7，socialLinks对应8。description是SEO要用的，我们不用关注。</p>
-<img src="/images/8d0192f1352016231778.png" alt="image-20240108194059919" width="1281" height="1192" loading="lazy" decoding="async">
+<img src="/images/8d0192f1352016231778.png" alt="站点配置文件中的标题、描述、顶部导航和侧栏设置" width="1281" height="1192" loading="lazy" decoding="async">
 <p>最后的结果是这样。</p>
-<p><img src="/images/a70043fea65753f33f21.png" alt="image-20240108194335668" width="2880" height="1564" loading="lazy" decoding="async"></p>
+<p><img src="/images/a70043fea65753f33f21.png" alt="更新站名和顶部导航后的中文文档首页" width="2880" height="1564" loading="lazy" decoding="async"></p>
 <h3 id="heading-5">主页扩展</h3>
 <p>我们可能还想要对页面进行进一步美化，添加一些图标。可以去这个网站找图片https://www.iconfont.cn/</p>
 <p>将找到的图片放在根目录下的public目录下。</p>
-<img src="/images/8dc31668a65b1dcbbee7.png" alt="image-20240108195132751" width="1198" height="1085" loading="lazy" decoding="async">
+<img src="/images/8dc31668a65b1dcbbee7.png" alt="首页配置中圈出的主图路径和功能图标字段" width="1198" height="1085" loading="lazy" decoding="async">
 <p>最后美化的效果如图：</p>
-<p><img src="/images/6f917bdc2841d2549ed4.png" alt="image-20240108195220278" width="2864" height="1556" loading="lazy" decoding="async"></p>
+<p><img src="/images/6f917bdc2841d2549ed4.png" alt="定制后的首页在标题右侧显示带彩色光晕的插画，下方展示三项功能" width="2864" height="1556" loading="lazy" decoding="async"></p>
 <p><strong>TODO：</strong></p>
 <ul>
 <li>logo的配置是在config.mjs添加。（注意是themeConfig不是config）</li>
@@ -103,23 +103,23 @@ sourceUrl: "https://www.bugdesigner.cn/archives/vitepressda-jian-bing-bu-shu-wan
 <ul>
 <li>vitepress原生支持国外的sociallink，如果是国内需要自行复制svg代码。如图：</li>
 </ul>
-<p><img src="/images/25c464c64f4591457a7b.png" alt="image-20240108195501321" width="1733" height="574" loading="lazy" decoding="async"></p>
+<p><img src="/images/25c464c64f4591457a7b.png" alt="社交链接配置示例，包含内置图标和自定义 SVG 图标" width="1733" height="574" loading="lazy" decoding="async"></p>
 <ul>
 <li>添加搜索栏，config.mjs中的themeConfig（支持国际化需要进一步配置 ）</li>
 </ul>
-<p><img src="/images/669a9518cc5d60347177.png" alt="image-20240108215134634" width="753" height="792" loading="lazy" decoding="async"></p>
+<p><img src="/images/669a9518cc5d60347177.png" alt="VitePress 本地搜索的中文按钮和对话框提示语配置" width="753" height="792" loading="lazy" decoding="async"></p>
 <h3 id="heading-6">美化文章页</h3>
 <p>默认进来官方给的示例是三边栏的</p>
 <p>左边是sidebar的配置，右边是显示的文章目录（默认显示一二级）。</p>
-<p><img src="/images/cfede8aa3f5b3450a543.png" alt="image-20240108195711534" width="2864" height="1556" loading="lazy" decoding="async"></p>
+<p><img src="/images/cfede8aa3f5b3450a543.png" alt="文档页默认布局，左侧为文档导航，中间为文章，右侧为章节目录" width="2864" height="1556" loading="lazy" decoding="async"></p>
 <p>下面叙述这个是怎么配置的。sidebar可以是数组，也可以是对象。还是修改config.mjs</p>
-<p><img src="/images/47d6b4275f3be7e4f2c5.png" alt="image-20240108200043005" width="1196" height="657" loading="lazy" decoding="async"></p>
+<p><img src="/images/47d6b4275f3be7e4f2c5.png" alt="侧栏配置中并列的两组文档链接" width="1196" height="657" loading="lazy" decoding="async"></p>
 <p>最后的结果是这样</p>
-<p><img src="/images/f038ac7ba550ab541a6a.png" alt="image-20240108200249558" width="2864" height="1556" loading="lazy" decoding="async"></p>
+<p><img src="/images/f038ac7ba550ab541a6a.png" alt="设置分组后，左侧导航分别列出两组示例文档" width="2864" height="1556" loading="lazy" decoding="async"></p>
 <p>右侧导航栏默认索引的是md文件的一二级标题，可能需要定义索引的标题级别和<code>On this page</code>这个说明。这个时候需要在config.mjs中配置下面这两个选项，<code>outlineTitle</code>用于替代On this page。<code>outline</code>定义展示的标题级别，这里定义2-6级</p>
-<p><img src="/images/f2f1efc30f10c8f3b835.png" alt="image-20240108200555674" width="835" height="135" loading="lazy" decoding="async"></p>
+<p><img src="/images/f2f1efc30f10c8f3b835.png" alt="主题配置将目录标题改为「文章目录」，收录二至六级标题" width="835" height="135" loading="lazy" decoding="async"></p>
 <p>最后美化后的文章目录是这样</p>
-<p><img src="/images/bd93bed9723d7020b013.png" alt="image-20240108201005185" width="2864" height="1556" loading="lazy" decoding="async"></p>
+<p><img src="/images/bd93bed9723d7020b013.png" alt="右侧目录按层级缩进显示文章的小节标题" width="2864" height="1556" loading="lazy" decoding="async"></p>
 <p><strong>自动生成侧边栏</strong></p>
 <p>我们使用这种配置时常常是一个目录有很多md文件，这些md文件所在的目录对应导航栏的一个选项。侧边栏的配置需要自己手写一个个路由映射到相应的文件上，那么有没有一个自动生成侧边栏的工具呢？根据一个目录下面的所有md文件自动生成路由，可以使用下面这个脚本</p>
 <pre><code class="language-js">import path from "node:path";
@@ -242,10 +242,10 @@ aside: "left", // 设置右侧侧边栏在左侧显示</code></pre>
   border: none;
 }</code></pre>
 <p>就可以将三栏样式改成双栏了（当然，上面的自定义css是我的偏好，根据实际情况可以修改），效果图如下</p>
-<p><img src="/images/34b9b43c74812ce1e2b6.png" alt="image-20240108204620601" width="2864" height="1556" loading="lazy" decoding="async"></p>
+<p><img src="/images/34b9b43c74812ce1e2b6.png" alt="调整章节目录位置后，大纲显示在正文左侧" width="2864" height="1556" loading="lazy" decoding="async"></p>
 <h3 id="heading-8">美化地址栏icon</h3>
 <p>我们可能还需要修改浏览器地址栏的左边图标</p>
-<p><img src="/images/2122d8b08bad903a401e.png" alt="image-20240110161809355" width="465" height="58" loading="lazy" decoding="async"></p>
+<p><img src="/images/2122d8b08bad903a401e.png" alt="浏览器标签上站点图标位于网页标题之前" width="465" height="58" loading="lazy" decoding="async"></p>
 <p>在<code>config.mjs defineConfig</code>下面直接配置即可</p>
 <pre><code class="language-js">head: [["link", { rel: "icon", href: "/logo.svg" }]],</code></pre>
 <p>❗如果需要配置路径<code>base</code>，这个<code>href</code>也需要添加base路径作为前缀</p>
@@ -277,7 +277,7 @@ aside: "left", // 设置右侧侧边栏在左侧显示</code></pre>
 <ol>
 <li>在github上创建仓库，如果没有Github账号，需要先注册一个。</li>
 </ol>
-<p><img src="/images/8a2a41bc69b8f25762a4.png" alt="" width="2868" height="1547" loading="lazy" decoding="async"></p>
+<p><img src="/images/8a2a41bc69b8f25762a4.png" alt="GitHub 新建仓库表单底部的 Create repository 按钮" width="2868" height="1547" loading="lazy" decoding="async"></p>
 <p>需要在config.mjs里面配置base，名称为github仓库名称，注意不要忘记改之前的icon</p>
 <pre><code class="language-js">base: "/docs-demo/"   </code></pre>
 <ol start="2">
@@ -314,11 +314,11 @@ cache
 <ol start="8">
 <li>选择github actions</li>
 </ol>
-<p><img src="/images/427cf90325aeccf60d8c.png" alt="image-20240108210624305" width="2880" height="1579" loading="lazy" decoding="async"></p>
+<p><img src="/images/427cf90325aeccf60d8c.png" alt="仓库设置的 Pages 页面中选择 GitHub Actions 作为部署来源" width="2880" height="1579" loading="lazy" decoding="async"></p>
 <ol start="9">
 <li>设置工作流</li>
 </ol>
-<p><img src="/images/f5e37ff64a9fe7d4cf42.png" alt="image-20240108210710694" width="2880" height="1534" loading="lazy" decoding="async"></p>
+<p><img src="/images/f5e37ff64a9fe7d4cf42.png" alt="GitHub Actions 初始页中标出的自定义工作流入口" width="2880" height="1534" loading="lazy" decoding="async"></p>
 <ol start="10">
 <li>重命名并设置deploy脚本</li>
 </ol>
@@ -388,19 +388,19 @@ jobs:
         id: deployment  # 指定id
         uses: actions/deploy-pages@v2 # 将之前的构建产物部署到github pages中
 </code></pre>
-<p><img src="/images/799312d57de6c1a9cc93.png" alt="image-20240108210850443" width="2876" height="1560" loading="lazy" decoding="async"></p>
+<p><img src="/images/799312d57de6c1a9cc93.png" alt="GitHub 在线编辑器中标出的工作流文件名、内容和提交按钮" width="2876" height="1560" loading="lazy" decoding="async"></p>
 <ol start="11">
 <li>点击确定，耐心等待15秒左右，就可以了，接下来查看我们的域名：</li>
 </ol>
-<p><img src="/images/451f6b54969d2c47b00a.png" alt="image-20240108211049140" width="2880" height="1526" loading="lazy" decoding="async"></p>
+<p><img src="/images/451f6b54969d2c47b00a.png" alt="部署完成后，GitHub Pages 设置页顶部显示已发布的网站地址" width="2880" height="1526" loading="lazy" decoding="async"></p>
 <p>踩坑点：为啥下面的没有CSS样式呢？原因是因为没有.nojekyll这个文件，不然一些css会被忽略。添加一下再push就好了</p>
-<p><img src="/images/d4c1afae8a3c66e72219.png" alt="image-20240108211022770" width="2880" height="1530" loading="lazy" decoding="async"></p>
+<p><img src="/images/d4c1afae8a3c66e72219.png" alt="样式文件没有生效时，页面只显示默认链接和异常放大的图标" width="2880" height="1530" loading="lazy" decoding="async"></p>
 <p>最后，就部署完毕了</p>
-<p><img src="/images/08ac39b65041652573ce.png" alt="image-20240108214941003" width="2880" height="1633" loading="lazy" decoding="async"></p>
+<p><img src="/images/08ac39b65041652573ce.png" alt="部署正常的 VitePress 首页，标题、插画和三栏介绍均已恢复样式" width="2880" height="1633" loading="lazy" decoding="async"></p>
 <h3 id="heading-12">配置自定义域名</h3>
 <p>来自我的最佳实践，直接配置子域名，别配置4条A记录，没必要让所有都指向这个，一个域名能配置好几个网站。另外域名服务商只允许添加5条记录，多了就得加钱了。</p>
 <p>在自己的域名服务商那里添加一条CNAME记录，直接指向自己的github分配的域名就好了，另外需要把这个base给注释掉（不然css文件和页面都找不到），等待分配完成。</p>
-<p><img src="/images/45eefd48137448a682f1.png" alt="image-20240108232734898" width="849" height="105" loading="lazy" decoding="async"></p>
+<p><img src="/images/45eefd48137448a682f1.png" alt="站点配置中被注释的 base 路径示例" width="849" height="105" loading="lazy" decoding="async"></p>
 <h2 id="heading-13">补充</h2>
 <p>如果你想要配置mermaid支持(这是一个可以使用md语法绘制流程图，饼状图的md扩展),需要按照下面的步骤操作。
 安装</p>
@@ -413,7 +413,7 @@ shamefully-hoist=true</code></pre>
 <p>1: 导入</p>
 <pre><code class="language-js">import { withMermaid } from "vitepress-plugin-mermaid";</code></pre>
 <p>2: defineConfig—&gt;withMermaid</p>
-<img src="/images/b4b41e9a74e9a54e0196.png" alt="image-20240209000231506" width="1089" height="152" loading="lazy" decoding="async">
+<img src="/images/b4b41e9a74e9a54e0196.png" alt="启用 Mermaid 后使用 withMermaid 包裹站点配置" width="1089" height="152" loading="lazy" decoding="async">
 <p>3:根配置项下添加</p>
 <pre><code class="language-js"> mermaid: {
     // refer https://mermaid.js.org/config/setup/modules/mermaidAPI.html#mermaidapi-configuration-defaults for options

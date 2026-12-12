@@ -25,10 +25,12 @@ export function ArticleImagePreview({ rootRef, articleId }: {
     if (!root) return
     const originalAttributes = new Map<HTMLImageElement, Map<string, string | null>>()
     const attributes = ['role', 'tabindex', 'aria-label', 'aria-haspopup', 'data-image-preview']
-    const loadedImages = () => Array.from(root.querySelectorAll('img'))
-      .filter(image => image.complete && image.naturalWidth > 0 && Boolean(image.currentSrc || image.src))
+    // Lazy images below the fold belong to the same gallery, even before
+    // their requests start. The dialog only renders the selected image.
+    const articleImages = () => Array.from(root.querySelectorAll('img'))
+      .filter(image => image.currentSrc || image.getAttribute('src')?.trim())
     const enhance = () => {
-      for (const image of loadedImages()) {
+      for (const image of articleImages()) {
         if (originalAttributes.has(image)) continue
         originalAttributes.set(image, new Map(attributes.map(name => [name, image.getAttribute(name)])))
         image.setAttribute('role', 'button')
@@ -42,7 +44,7 @@ export function ArticleImagePreview({ rootRef, articleId }: {
       const image = event.target
       if (!(image instanceof HTMLImageElement) || !originalAttributes.has(image)) return
       if (event instanceof KeyboardEvent && event.key !== 'Enter' && event.key !== ' ') return
-      const images = loadedImages()
+      const images = articleImages()
       const index = images.indexOf(image)
       if (index < 0) return
       event.preventDefault()
@@ -54,12 +56,10 @@ export function ArticleImagePreview({ rootRef, articleId }: {
     enhance()
     const observer = new MutationObserver(enhance)
     observer.observe(root, { childList: true, subtree: true })
-    root.addEventListener('load', enhance, true)
     root.addEventListener('click', activate, true)
     root.addEventListener('keydown', activate, true)
     return () => {
       observer.disconnect()
-      root.removeEventListener('load', enhance, true)
       root.removeEventListener('click', activate, true)
       root.removeEventListener('keydown', activate, true)
       for (const [image, previous] of originalAttributes) {
@@ -95,6 +95,7 @@ export function ArticleImagePreview({ rootRef, articleId }: {
       <DialogTitle className="sr-only">图片预览</DialogTitle>
       <div className="article-image-toolbar">
         <span className="article-image-position" aria-live="polite">{gallery.index + 1} / {gallery.images.length}</span>
+        {image && <a className="article-image-original" href={image.src} target="_blank" rel="noopener noreferrer">查看原图</a>}
         <DialogClose asChild><Button ref={closeButton} variant="ghost" size="icon-touch" aria-label="关闭图片预览"><X /></Button></DialogClose>
       </div>
       <div className="article-image-stage"

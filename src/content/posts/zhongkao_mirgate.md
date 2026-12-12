@@ -136,11 +136,11 @@ sourceUrl: "https://www.bugdesigner.cn/archives/zhongkao_mirgate"
 <ul>
 <li>从20年4个省份分数线开始极速暴跌，尤其是在2021年，新疆的一本分数线是405，与分数线最高的省份四川差了116分。可能是因为改用了全国卷的原因，在21年之前，新疆、宁夏、黑龙江使用卷III，由于教育改革，这三个省份开始使用全国乙卷(即与江西、安徽、河南等共用一套卷子)。</li>
 </ul>
-<p><img src="/images/4820ac6ce5e4ddf46b7d.png" alt="image-20240114154913668" width="1200" height="800" loading="lazy" decoding="async"></p>
+<p><img src="/images/4820ac6ce5e4ddf46b7d.png" alt="近六年理科一本平均分数线最高和最低的各四省走势，低分组在 2020 年后普遍下降" width="1200" height="800" loading="lazy" decoding="async"></p>
 <p>下面这几个图就不一一分析了：</p>
-<img src="/images/7f0fb75e782592767a80.png" alt="image-20240114160834693" width="1200" height="800" loading="lazy" decoding="async">
-<p><img src="/images/87a29e0396c16d3bd563.png" alt="image-20240114160858380" width="1200" height="800" loading="lazy" decoding="async"></p>
-<p><img src="/images/5f8cdd975aebe9f7ddea.png" alt="image-20240114160930122" width="1200" height="800" loading="lazy" decoding="async"></p>
+<img src="/images/7f0fb75e782592767a80.png" alt="近六年文科一本平均分数线最高和最低的各四省走势" width="1200" height="800" loading="lazy" decoding="async">
+<p><img src="/images/87a29e0396c16d3bd563.png" alt="近六年理科二本平均分数线最高和最低的各四省走势" width="1200" height="800" loading="lazy" decoding="async"></p>
+<p><img src="/images/5f8cdd975aebe9f7ddea.png" alt="近六年文科二本平均分数线最高和最低的各四省走势" width="1200" height="800" loading="lazy" decoding="async"></p>
 <h4 id="heading-9">两省对比</h4>
 <p>​   我们是来探究河南移民大庆，我这里就把这两个省份简单抽出来做了一些比较。下面直接上图：</p>
 <p>还是只分析理科的。</p>
@@ -148,9 +148,9 @@ sourceUrl: "https://www.bugdesigner.cn/archives/zhongkao_mirgate"
 <li>在2021年（不含2021年）之前，由于两个省份卷子不同，所以其实可以看出河南并没有比黑龙江高出多少分，最高的一次在2020年，理科一本线高出了89分，理科二本线高出了117分。（这次可能是因为疫情原因）</li>
 <li>2021年以后，由于卷子统一，分数差距逐渐拉开，甚至在2023年，河南本科二批分数线高于黑龙江本科一批分数线1分，本科一批分数线高出黑龙江106分。本科二批分数线高出黑龙江122分。</li>
 </ul>
-<p><img src="/images/a9969524acd47d9dd8b5.png" alt="image-20240114161141616" width="1800" height="1000" loading="lazy" decoding="async"></p>
+<p><img src="/images/a9969524acd47d9dd8b5.png" alt="河南与黑龙江近六年的理科一本和二本分数线对比，2023 年两省一本相差 106 分" width="1800" height="1000" loading="lazy" decoding="async"></p>
 <p>文科的也是一样，就不再赘述了</p>
-<p><img src="/images/515e89ffb879cea7747f.png" alt="image-20240114161736057" width="1800" height="1000" loading="lazy" decoding="async"></p>
+<p><img src="/images/515e89ffb879cea7747f.png" alt="河南与黑龙江近六年的文科一本和二本分数线对比" width="1800" height="1000" loading="lazy" decoding="async"></p>
 <h3 id="heading-10">抖音评论分析</h3>
 <p>​       对评论来说，需要用到NLP技术，或者LDA分类。我对这方面的理解也仅限于调用一个别人的模型，可是这个评论属实有点......，别说模型了，连我有的都看不懂，要是手动打标记用一些机器学习模型再训练的话实在太浪费时间了。</p>
 <p>​       所以我就想着调用一下GPT4的接口，让他帮我进行归类，我的prompt写的感觉够详细了，还是不太行,有的完全看不出来评论是冷嘲热讽的，如果每个评论调用一次接口，它的识别成功率可以达到60%-70%左右。但是如果每次评论我都调用一下接口，我的wallet也扛不住啊，因此就用模式匹配简单分析一下就可以了</p>
@@ -193,10 +193,10 @@ cid,type
 <h4 id="heading-11">地域分析</h4>
 <p>​       可以看到来自河南的网民对这件事关注度最高，比例为<strong>35.1%</strong>，第二名就是山东，山河四省的核心成员，第三是陕西，我猜测是因为去年的西安事件，第四是黑龙江，河南—&gt;黑龙江的，第五是江苏，这个应该是经济发达并且高考也不简单，所以应该也有关注度，第六个是河北，也是山河四省的核心成员。</p>
 <p>话说 为啥山河四省的山西老铁没上榜，一家人没整整齐齐啊?</p>
-<p><img src="/images/17b9e51c087dba937d77.png" alt="image-20240114190232809" width="800" height="800" loading="lazy" decoding="async"></p>
+<p><img src="/images/17b9e51c087dba937d77.png" alt="评论地区分布中，河南占比最高，约为 35%，其次是山东和陕西等省份" width="800" height="800" loading="lazy" decoding="async"></p>
 <h4 id="heading-12">评论时间分析</h4>
 <p>​       2024-1-12号曝出来的，有80%（19804条）评论都是在当天评论的，2024-1-14号大家都不太关注了，仅仅3%不到，只有800个评论，热度还是蹭慢了? </p>
-<p><img src="/images/1e618ac3ee96ef4c145c.png" alt="image-20240114190757952" width="800" height="800" loading="lazy" decoding="async"></p>
+<p><img src="/images/1e618ac3ee96ef4c145c.png" alt="1 月 12 日的评论约占 81%，随后两天的占比分别约为 16% 和 3%" width="800" height="800" loading="lazy" decoding="async"></p>
 <h4 id="heading-13">词云图分析</h4>
 <p>下面的词云图我做了一些过滤，把河南，黑龙江还有单字的这些给过滤出去了。下面简单看几个词分析一下。</p>
 <ul>
@@ -223,7 +223,7 @@ cid,type
 <p><code>这些人难道不是想享受好的教育资源后，去其他弱省钻空子吗，这么多年，怎么不见江苏，浙江这些教育强省的这种新闻，反倒是你们，去完西安，现在又去大庆。你们如果去江苏，浙江，山东，河北。我觉得还真没多少人这么说河南人[尬笑][尬笑][尬笑][尬笑]</code></p>
 </li>
 </ul>
-<p><img src="/images/ddf516028a2047651f18.png" alt="image-20240114190739429" width="1600" height="1000" loading="lazy" decoding="async"></p>
+<p><img src="/images/ddf516028a2047651f18.png" alt="评论词云中「高考」「公平」「分数线」等词较为突出" width="1600" height="1000" loading="lazy" decoding="async"></p>
 <h4 id="heading-14">归类分析</h4>
 <p>由于是经过模式匹配，自己添加正则，肯定有疏漏地方，一个匹配出来了2000个左右，10%， 这个参考价值并不是很大，但是也是有参考价值的。这里我们不谈比例，只谈多少人。上面的分类在prompt里面，</p>
 <p>10对应的是<strong>谈到了西安</strong></p>
@@ -232,7 +232,7 @@ cid,type
 <p>5对应的是认为<strong>复读生太多</strong></p>
 <p>8对应的是<strong>认为河南生的多，人多</strong></p>
 <p>可以看到，谈到西安的评论占到了800个左右，大概是评论数的4%。统一分数线有600个评论提及，认为教育资源有差距的有500个评论，认为河南复读生多的有200个，认为河南人多的有190个。</p>
-<p><img src="/images/4854e58994cab61488ea.png" alt="" width="1000" height="600" loading="lazy" decoding="async"></p>
+<p><img src="/images/4854e58994cab61488ea.png" alt="五类评论数量分别为 794、579、495、206 和 190，提及西安的最多" width="1000" height="600" loading="lazy" decoding="async"></p>
 <hr>
 <p>根据上面的分析结果可以稍微得出一点结论：</p>
 <ul>

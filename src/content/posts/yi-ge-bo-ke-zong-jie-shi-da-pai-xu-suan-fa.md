@@ -19,7 +19,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/yi-ge-bo-ke-zong-jie-shi-da-pai-
 </li></ol>
 <p>从时间复杂度来看，分为平均，最坏，最好。这个应该是很显然的，就是三个层次，O(n^2^)、O(nlogn)、O(n)，O(n)只有满足一定条件的非比较排序算法才能满足。</p>
 <p>附一个偷的图：</p>
-<p><img src="/images/ba68a65c58609b41e49a.jpg" alt="算法 - 十大经典排序算法(动图演示)_十大排序算法 动画-CSDN博客" width="1871" height="1080" loading="lazy" decoding="async"></p>
+<p><img src="/images/ba68a65c58609b41e49a.jpg" alt="十种排序算法的平均、最优和最坏时间复杂度、空间复杂度、原地排序及稳定性对照表" width="1871" height="1080" loading="lazy" decoding="async"></p>
 <h2 id="%E5%86%92%E6%B3%A1%E6%8E%92%E5%BA%8F">冒泡排序</h2>
 <ul><li><p>因为排序过程形似泡泡一个一个往上冒因而得名。特点是相邻元素两两比较，这样最大值或最小值可以浮到数组的最后面。</p>
 </li><li><p>它的优点是在<strong>经过优化后，对于有序或近乎有序的数组可以达到O(n)的时间复杂度</strong>。</p>

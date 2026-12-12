@@ -17,7 +17,7 @@ sourceUrl: "https://www.bugdesigner.cn/archives/rang-ni-de-githubzhu-ye-geng-you
 <h2 id="heading-1"><span>项目介绍</span></h2>
 <p><span>本项目用来为 Github 开发者可视化生成个性的</span><span><code>Github信息统计卡片</code></span><span>、</span><span><code>徽章</code></span><span>、</span><span><code>第三方项目统计信息</code></span><span>等。</span><span><strong><span>无需</span></strong></span><span>阅读项目复杂的配置文档，并有预览功能实现所见即所得的效果。项目集成</span><span><strong><span>多个</span></strong></span><span>Github 优秀的开源项目，并为用户做减法剔除了一些配置项。</span></p>
 <h2 id="heading-2"><span>页面效果预览</span></h2>
-<p><span><img src="/images/2ac001adfbf3bb9c821b.png" alt="image-20240429201941171" width="1745" height="1249" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/2ac001adfbf3bb9c821b.png" alt="GitHub 个人主页预览，依次展示项目链接、技术徽章和统计卡片" width="1745" height="1249" loading="lazy" decoding="async"></span></p>
 <h2 id="heading-3"><span>为什么使用</span></h2>
 <p><span>首先大家需要明确一点，上述那些好看的徽标、卡片实际上都是图片。有些的数据是动态的，就是定期从github官方暴露出的api拿到用户相关参数。有想进一步了解的可以参考官方api文档</span><span><a href="https://docs.github.com/zh/rest?apiVersion=2022-11-28" target="_blank" rel="noopener noreferrer"><span>GitHub REST API 文档 - GitHub 文档</span></a></span></p>
 <p><span>本项目其实就是根据图形化用户选择的表单配置项对参数进行了拼接，那有些人可能会说，那我用你的网站干啥，我自己去官方文档里面找不就好了，还能更加全面。</span></p>
@@ -36,11 +36,11 @@ sourceUrl: "https://www.bugdesigner.cn/archives/rang-ni-de-githubzhu-ye-geng-you
 </ol>
 <h2 id="heading-4"><span>项目预览</span></h2>
 <p><span>卡片生成页</span></p>
-<p><span><img src="/images/e00578ff8961507f2724.png" alt="image-20240417123549966" width="2880" height="1530" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/e00578ff8961507f2724.png" alt="GitHub 统计卡片生成器左侧填写配置，右侧实时预览" width="2880" height="1530" loading="lazy" decoding="async"></span></p>
 <p><span>徽章生成页</span></p>
-<p><span><img src="/images/8deba9c8c4aa628aeadd.png" alt="image-20240417123700224" width="2880" height="1530" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/8deba9c8c4aa628aeadd.png" alt="徽章生成器的文字、颜色和样式设置及徽章预览" width="2880" height="1530" loading="lazy" decoding="async"></span></p>
 <p><span>第三方项目</span></p>
-<p><span><img src="/images/9d2bb3bbb52c083d401e.png" alt="image-20240417123727256" width="2864" height="1556" loading="lazy" decoding="async"></span></p>
+<p><span><img src="/images/9d2bb3bbb52c083d401e.png" alt="第三方 GitHub 组件示例，包含连续贡献天数和奖杯展示" width="2864" height="1556" loading="lazy" decoding="async"></span></p>
 <h2 id="heading-5"><span>最后</span></h2>
 <p><span>本项目是作者4天完成的项目，是为了练习React、zustand、Ant design pro的使用，因此代码写的很烂，组件化、扩展性考虑的也不太到位，如果有也在学习React感兴趣的小伙伴可以fork仓库，提一下</span><span><a href="https://github.com/AZCodingAccount/github-readme-stats-plus/pulls" target="_blank" rel="noopener noreferrer"><span>PR</span></a></span><span>、</span><span><a href="https://github.com/AZCodingAccount/github-readme-stats-plus/issues" target="_blank" rel="noopener noreferrer"><span>issue</span></a></span><span>什么的。</span></p>
  </article>
