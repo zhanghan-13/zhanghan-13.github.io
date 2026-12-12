@@ -31,7 +31,10 @@ const headings = legacy ? legacy.headings : markdownHeadings.map(heading => ({ i
     <main id="main" tabindex="-1" class="page article-page">
       <a class="article-back" href="/"><ArrowLeft aria-hidden="true" />返回博客</a>
       <header class="article-heading"><h1>{post.data.title}</h1><PostMeta post={summary} /><div class="article-tags">{post.data.tags.slice(0, 5).map(tag => <Badge variant="secondary">{tag}</Badge>)}</div></header>
-      {headings.length > 0 && <details class="mobile-toc"><summary>目录</summary><ArticleToc headings={headings} /></details>}
+      {headings.length > 0 && <details class="mobile-toc">
+        <summary>目录<span class="toc-current"></span></summary>
+        <ArticleToc headings={headings} />
+      </details>}
       {legacyHtml !== undefined ? <div class="article-body" set:html={legacyHtml} /> : <div class="article-body"><Content /></div>}
       <ArticleEnhancements postId={post.id} client:load />
       {post.data.imageOmitted && <p class="article-note">此篇部分配图尚未恢复。</p>}
@@ -49,6 +52,10 @@ const headings = legacy ? legacy.headings : markdownHeadings.map(heading => ({ i
   import type { ArticleAnchorProtection } from '@/lib/article-toc'
 
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc-link')]
+  const sidebar = document.querySelector<HTMLElement>('.toc-panel .toc-links')
+  const mobileToc = document.querySelector<HTMLDetailsElement>('.mobile-toc')
+  const mobileLinks = mobileToc?.querySelector<HTMLElement>('.toc-links')
+  const currentSection = mobileToc?.querySelector<HTMLElement>('.toc-current')
   const headings = [...document.querySelectorAll<HTMLElement>('.article-body :is(h1,h2,h3,h4,h5,h6)[id]')]
   const headingIds = headings.map(heading => heading.id)
   const headingAliases = new Map([...document.querySelectorAll<HTMLElement>('.article-anchor-alias[data-heading-alias]')].map(alias => [alias.id, alias.dataset.headingAlias!]))
@@ -67,10 +74,41 @@ const headings = legacy ? legacy.headings : markdownHeadings.map(heading => ({ i
   let queued = false
   let syncReadingAddress = false
   let protectedAnchor: ArticleAnchorProtection | undefined
+  function revealSection(panel: HTMLElement | null) {
+    if (!panel || !panel.clientHeight || panel.scrollHeight <= panel.clientHeight) return
+    const item = panel.querySelector<HTMLElement>('.toc-link[aria-current]')
+    if (!item) return
+    // Only scroll the contents panel. scrollIntoView could move the article too.
+    const bounds = panel.getBoundingClientRect()
+    const row = item.getBoundingClientRect()
+    if (row.top < bounds.top) panel.scrollTop += Math.floor(row.top - bounds.top)
+    else if (row.bottom > bounds.bottom) panel.scrollTop += Math.ceil(row.bottom - bounds.bottom)
+  }
   function select(id: string | undefined) {
     if (id === activeId) return
     activeId = id
     links.forEach(link => link.dataset.heading === id ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'))
+    revealSection(sidebar)
+    if (mobileToc?.open && mobileLinks) revealSection(mobileLinks)
+  }
+  if (mobileToc && mobileLinks) {
+    mobileToc.addEventListener('toggle', () => {
+      if (!mobileToc.open) return
+      const overflow = mobileLinks.getBoundingClientRect().bottom - window.innerHeight
+      if (overflow > 0) window.scrollBy({ top: overflow, behavior: 'instant' })
+      revealSection(mobileLinks)
+    })
+    mobileToc.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && mobileToc.open) {
+        mobileToc.open = false
+        mobileToc.querySelector('summary')?.focus({ preventScroll: true })
+      }
+    })
+    function dismissMenu(event: Event) {
+      if (mobileToc?.open && !event.composedPath().includes(mobileToc)) mobileToc.open = false
+    }
+    document.addEventListener('pointerdown', dismissMenu)
+    document.addEventListener('focusin', dismissMenu)
   }
   function update() {
     queued = false
@@ -86,6 +124,12 @@ const headings = legacy ? legacy.headings : markdownHeadings.map(heading => ({ i
       offset: padding + (parseFloat(getComputedStyle(heading).scrollMarginTop) || 0),
     }))
     select(activeArticleHeading(positions, scrollY, maxScrollY, anchorId))
+    if (currentSection) {
+      const first = positions[0]
+      const name = first && scrollY + first.offset + 1 >= first.top
+        ? links.find(link => link.dataset.heading === activeId)?.textContent ?? '' : ''
+      if (currentSection.textContent !== name) currentSection.textContent = name
+    }
     const commentId = articleHeadingFromHash(location.hash, ['comments', 'comments-title'])
     const commentTarget = commentId ? document.getElementById(commentId) : null
     const commentDestination = commentTarget
@@ -134,13 +178,14 @@ const headings = legacy ? legacy.headings : markdownHeadings.map(heading => ({ i
   const resizeObserver = new ResizeObserver(scheduleUpdate)
   resizeObserver.observe(document.body)
   if (articleBody) resizeObserver.observe(articleBody)
+  if (sidebar) new ResizeObserver(() => revealSection(sidebar)).observe(sidebar)
 
   links.forEach(link => link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const target = document.getElementById(link.dataset.heading || '')
     if (!target) return
     event.preventDefault()
-    document.querySelector<HTMLDetailsElement>('.mobile-toc')?.removeAttribute('open')
+    if (mobileToc) mobileToc.open = false
     anchorId = target.id
     syncReadingAddress = false
     select(anchorId)

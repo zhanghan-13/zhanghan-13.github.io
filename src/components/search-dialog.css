@@ -5,7 +5,10 @@
 }
 
 .search-dialog[data-slot="dialog-content"] {
-  max-height: calc(100dvh - 2rem);
+  --search-top: clamp(1rem, 50dvh - 315px, 18dvh);
+  top: var(--search-top);
+  translate: -50% 0;
+  max-height: calc(100dvh - var(--search-top) - 1rem);
   grid-template-rows: auto auto auto minmax(0, 1fr);
 }
 

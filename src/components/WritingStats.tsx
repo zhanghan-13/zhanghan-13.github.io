@@ -65,7 +65,12 @@ export default function WritingStats({ posts, asOf = todayInShanghai() }: { post
 
   return <TooltipProvider delayDuration={220}><main id="main" tabIndex={-1} className="page writing-page">
     <div className="page-heading"><h1>写作统计</h1><NativeSelect aria-label="选择年份" value={year} onChange={event => select(Number(event.target.value), null)}>{years.map(value => <NativeSelectOption key={value} value={value}>{value} 年</NativeSelectOption>)}</NativeSelect></div>
-    <dl className="writing-stats"><div><dt>发布文章</dt><dd>{stats.total}<span>篇</span></dd></div><div><dt>更新月份</dt><dd>{stats.activeMonths}<span>月</span></dd></div><div><dt>单月最多</dt><dd>{stats.maxMonth}<span>篇</span></dd></div><div><dt>连续更新</dt><dd>{stats.longestStreak}<span>月</span></dd></div></dl>
+    <dl className="writing-stats">
+      <div><dt>发布文章</dt><dd>{stats.total}<span>篇</span></dd></div>
+      <div><dt>有更新的月份</dt><dd>{stats.activeMonths}<span>个月</span></dd></div>
+      <div><dt>单月最多</dt><dd>{stats.maxMonth}<span>篇</span></dd></div>
+      <div><dt>最长连续更新</dt><dd>{stats.longestStreak}<span>个月</span></dd></div>
+    </dl>
     <section className="heatmap-section" aria-labelledby="heatmap-title">
       <div className="section-heading"><h2 id="heatmap-title">每月发文</h2></div>
       <div ref={grid} className="month-grid" aria-label={`${year}年每月发文热力图，共12个月`}>
