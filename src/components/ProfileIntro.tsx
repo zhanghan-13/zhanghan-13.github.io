@@ -17,6 +17,6 @@ export default function ProfileIntro({ headingLevel = 1 }: { headingLevel?: 1 | 
         <TooltipTrigger asChild><Button variant="social" size="icon-touch" asChild><a href={url} aria-label={label} target={label === '邮箱' ? undefined : '_blank'} rel="noopener noreferrer"><img className={cn('social-brand', label !== 'Bilibili' && 'social-neutral')} src={'/social/' + image} width="40" height="40" alt="" aria-hidden="true" /></a></Button></TooltipTrigger><TooltipContent sideOffset={6}>{label}</TooltipContent>
       </Tooltip>)}</div>
     </div>
-    <a className="profile-avatar-link" href="https://github.com/zhanghan-13" target="_blank" rel="noopener noreferrer" aria-label="张晗的 GitHub 主页"><Avatar className="profile-avatar"><AvatarImage src="/avatar.jpg" alt="张晗的头像" /><AvatarFallback>ZH</AvatarFallback></Avatar></a>
+    <a className="profile-avatar-link" href="https://github.com/zhanghan-13" target="_blank" rel="noopener noreferrer" aria-label="张晗的 GitHub 主页"><Avatar className="profile-avatar"><AvatarImage src="/avatar.png" alt="张晗的头像" /><AvatarFallback>ZH</AvatarFallback></Avatar></a>
   </section></TooltipProvider>
 }
