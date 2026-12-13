@@ -2,7 +2,7 @@
 id: model-is-all-you-need
 title: Model Is All You Need
 date: "2026-12-13"
-excerpt: 模型足够强的时候，harness 和品牌还重要吗？从这个周末体验 GPT 6.3 Astra，聊到 Cursor 改名 Grok Build 和我的年费退款经历。
+excerpt: "GPT 6.3 Astra在这周六凌晨发布了，无论是国内小红书、还是X、Reddit上GPT的风评都是一夜之间瞬间反转，Tibo、Altman推文下面评论基本也都是正向的，这个周末也深度体验了下，感慨万千所以想写点东西。 北美御三家 虽然GPT6.3依旧继承了GPT-6系列的通病 不发散、早停、防御"
 category: 随笔
 tags: [AI, GPT, Claude, Gemini, Cursor]
 draft: false
