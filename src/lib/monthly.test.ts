@@ -35,12 +35,17 @@ test('missing and empty months break consecutive writing streaks', () => {
   assert.deepEqual(getMonthStats([]), { total: 0, activeMonths: 0, maxMonth: 0, longestStreak: 0 })
 })
 
-test('available years and default year follow content and the current calendar', () => {
+test('available years include every year from the current year back to the first post', () => {
   const posts = [fixture('a', '2023-01-01'), fixture('b', '2024-01-01'), fixture('c', '2024-02-01'), fixture('d', '2025-01-01')]
   assert.deepEqual(getWritingYears(posts, '2027-01-01'), [2027, 2026, 2025, 2024, 2023])
-  assert.equal(getDefaultWritingYear(posts, '2027-01-01'), 2024)
-  assert.equal(getDefaultWritingYear([...posts, fixture('e', '2025-02-01')], '2027-01-01'), 2025)
   assert.deepEqual(getWritingYears([], '2030-05-01'), [2030])
   assert.equal(getDefaultWritingYear([], '2030-05-01'), 2030)
-  assert.equal(todayInShanghai(new Date('2026-12-31T16:01:00Z')), '2027-01-01')
+})
+
+test('the default writing year changes at Shanghai midnight even before the first new post', () => {
+  const posts = [fixture('a', '2024-01-01'), fixture('b', '2024-02-01'), fixture('c', '2026-12-13')]
+  const before = todayInShanghai(new Date('2026-12-31T15:59:59Z'))
+  const after = todayInShanghai(new Date('2026-12-31T16:00:00Z'))
+  assert.equal(getDefaultWritingYear(posts, before), 2026)
+  assert.equal(getDefaultWritingYear(posts, after), 2027)
 })

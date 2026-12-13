@@ -71,14 +71,9 @@ export function getWritingYears(posts: DatedPost[], asOf = todayInShanghai()): n
   return Array.from({ length: currentYear - firstYear + 1 }, (_, index) => currentYear - index)
 }
 
-/** Open a useful year without hard-coding a sample year; ties prefer the newer year. */
+/** The current calendar year is always first, even before its first post. */
 export function getDefaultWritingYear(posts: DatedPost[], asOf = todayInShanghai()): number {
-  const counts = new Map<number, number>()
-  for (const post of eligiblePosts(posts, asOf)) {
-    const year = Number(post.date.slice(0, 4))
-    counts.set(year, (counts.get(year) ?? 0) + 1)
-  }
-  return [...counts].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? Number(asOf.slice(0, 4))
+  return getWritingYears(posts, asOf)[0]
 }
 
 export function getMonthStats(months: Month<DatedPost>[]) {
