@@ -9,6 +9,6 @@ const { post, showTags = false } = Astro.props
   <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
   {post.category && <><span aria-hidden="true">·</span><a class="post-category" href={categoryUrl(post.category)}>{post.category}</a></>}
   <span aria-hidden="true">·</span><span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
-  <span aria-hidden="true">·</span><CommentCount postId={post.id} client:load />
+  <span aria-hidden="true">·</span><CommentCount postId={post.id} initialCount={post.commentCount} client:load />
   {showTags && post.tags.length > 0 && <span class="post-tags">{post.tags.slice(0, 2).join(' / ')}</span>}
 </div>

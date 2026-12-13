@@ -163,7 +163,6 @@ svg { stroke-width:1.7; }
 .site { min-height:100dvh; display:flex; flex-direction:column; }
 .site-header { width:calc(100% - 64px); max-width:1040px; margin:0 auto; height:100px; display:flex; align-items:center; justify-content:space-between; }
 .wordmark { font-family:'Kaushan Script',cursive; font-size:32px; letter-spacing:0; font-weight:400; font-synthesis:none; line-height:44px; white-space:nowrap; }
-.wordmark span { color:var(--muted-foreground); }
 .header-right { display:flex; align-items:center; gap:28px; }
 .site-nav { display:flex; align-items:center; gap:28px; }
 .site-nav a { position:relative; display:flex; align-items:center; min-height:44px; font-size:14px; color:var(--muted-foreground); white-space:nowrap; }
@@ -210,6 +209,7 @@ h1,h2,h3,p { margin:0; }
 .pagination-next { grid-column:3; grid-row:1; justify-self:end; }
 .site-footer { width:calc(100% - 64px); max-width:840px; margin:24px auto 0; padding-bottom:26px; color:var(--muted-foreground); font-size:12px; }
 .site-footer>div:not([data-slot]) { display:flex; justify-content:space-between; align-items:center; padding-top:22px; }
+.site-footer .wordmark { font-size:21px; line-height:1.5; }
 .site-footer a { display:flex; align-items:center; gap:8px; min-height:36px; }
 .site-footer a:hover { color:var(--foreground); }
 .site-footer svg { width:14px; height:14px; }

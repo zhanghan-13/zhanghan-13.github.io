@@ -11,7 +11,7 @@ export const giscusConfig = {
 
 // Keep the same identifier when the production domain or URL structure changes.
 export const discussionTerm = (postId: string) => `post/${postId}`
-export type CommentState = { count: number | null; status: 'loading' | 'ready' | 'unavailable' }
+export type CommentState = { count: number | null; status: 'loading' | 'ready' | 'unavailable' | 'outdated' }
 const initial: CommentState = { count: null, status: 'loading' }
 const states = new Map<string, CommentState>()
 const listeners = new Set<() => void>()
@@ -22,6 +22,7 @@ const cacheDuration = 300_000
 const pageSize = 100
 const maxPages = 20
 let counts: Map<string, number> | null = null
+let hasLiveCounts = false
 let lastAttemptAt: number | null = null
 let retryAt = 0
 let rateLimitedUntil = 0
@@ -31,9 +32,20 @@ let pending: Promise<void> | null = null
 let metadataRefresh: Promise<void> | null = null
 let metadataDirty = false
 
+export function commentCountDisplay({ count, status }: CommentState, initialCount?: number) {
+  if (count !== null) return { text: `${count} 条评论` }
+  if (initialCount !== undefined && status !== 'outdated') {
+    return { text: `${initialCount} 条评论`, hint: '上次发布时的评论数' }
+  }
+  return { text: '评论', hint: status === 'loading' ? '评论数正在加载' : '评论数暂时无法获取' }
+}
+
 function cachedState(postId: string): CommentState {
   if ((confirmedEmpty.get(postId) ?? 0) > Date.now()) return { count: 0, status: 'ready' }
-  if (invalidated.has(postId)) return { count: null, status: 'unavailable' }
+  // Never fall back to the build snapshot after seeing newer data on this page.
+  if (invalidated.has(postId) || (!counts && (hasLiveCounts || confirmedEmpty.has(postId)))) {
+    return { count: null, status: 'outdated' }
+  }
   if (counts) return { count: counts.get(discussionTerm(postId)) ?? 0, status: 'ready' }
   return lastAttemptAt === null ? initial : { count: null, status: 'unavailable' }
 }
@@ -48,6 +60,7 @@ function restoreCache() {
   const cached = readCommentCache(storage(), Date.now(), giscusConfig.repo, giscusConfig.categoryId)
   if (!cached) return
   counts = cached.counts
+  hasLiveCounts = counts !== null
   lastAttemptAt = cached.attemptedAt
   retryAt = cached.retryAt
   if (!counts) rateLimitedUntil = retryAt
@@ -127,7 +140,7 @@ export function receiveDiscussionCount(postId: string, discussion: unknown): Pro
   return metadataRefresh
 }
 
-async function fetchAllCounts(): Promise<Map<string, number>> {
+export async function fetchAllCounts(): Promise<Map<string, number>> {
   const next = new Map<string, number>()
   const seenNumbers = new Set<number>()
   for (let page = 1; page <= maxPages; page++) {
@@ -177,6 +190,7 @@ export function refreshCommentCount(postId: string, force = false): Promise<void
     const version = metadataVersion
     try {
       counts = await fetchAllCounts()
+      hasLiveCounts = true
       retryAt = Date.now() + cacheDuration
       rateLimitedUntil = 0
       if (metadataVersion === version) invalidated.clear()

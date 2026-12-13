@@ -7,4 +7,5 @@ export interface PostSummary {
   category: string
   tags: string[]
   wordCount: number
+  commentCount?: number
 }

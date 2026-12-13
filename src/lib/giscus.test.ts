@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { discussionTerm, giscusConfig } from './giscus.ts'
+import { commentCountDisplay, discussionTerm, giscusConfig } from './giscus.ts'
 
 let { getCommentState, receiveDiscussionCount, receiveDiscussionNotFound, refreshCommentCount } = await import('./giscus.ts')
 let instance = 0
@@ -18,6 +18,24 @@ const metadata = (comments = 2, replies = 3) => ({
 })
 const json = (value: unknown, status = 200) => Response.json(value, { status })
 const unknown = { count: null, status: 'unavailable' }
+const outdated = { count: null, status: 'outdated' }
+
+test('show verified counts including zero, never a dash that looks like one comment', async t => {
+  const post = 'recent'
+  assert.equal(commentCountDisplay(getCommentState(post)).text, '评论')
+  assert.equal(commentCountDisplay(getCommentState(post), 0).text, '0 条评论')
+  t.mock.method(globalThis, 'fetch', async () => json({}, 503))
+  await refreshCommentCount(post)
+  assert.equal(commentCountDisplay(getCommentState(post)).text, '评论')
+  assert.equal(commentCountDisplay(getCommentState(post), 1).text, '1 条评论')
+  t.mock.method(globalThis, 'fetch', async () => json([item('older', 3)]))
+  await refreshCommentCount(post, true)
+  assert.deepEqual(commentCountDisplay(getCommentState(post), 1), { text: '0 条评论' })
+  assert.deepEqual(commentCountDisplay(getCommentState('older'), 0), { text: '3 条评论' })
+  t.mock.method(globalThis, 'fetch', async () => json({}, 503))
+  await refreshCommentCount(post, true)
+  assert.equal(commentCountDisplay(getCommentState('older'), 0).text, '评论', 'a later failure must not restore the old zero')
+})
 
 test('all articles share one unauthenticated REST request and fresh cached results', async t => {
   const urls: URL[] = []
@@ -75,9 +93,9 @@ test('pagination reads the entire list before publishing counts or missing-term 
     return page === 1 ? json(Array.from({ length: 100 }, (_, i) => item(`partial-${i}`, i, i + 1))) : json({ message: 'rate limited' }, 429)
   })
   await refreshCommentCount('partial-absent', true)
-  assert.deepEqual(getCommentState('partial-absent'), unknown)
-  assert.deepEqual(getCommentState('partial-1'), unknown, 'partial data must not look complete')
-  assert.deepEqual(getCommentState('page-two'), unknown, 'a failed refresh must not masquerade as current data')
+  assert.deepEqual(getCommentState('partial-absent'), outdated)
+  assert.deepEqual(getCommentState('partial-1'), outdated, 'partial data must not look complete')
+  assert.deepEqual(getCommentState('page-two'), outdated, 'a failed refresh must not masquerade as current data')
 })
 
 test('HTTP errors, network errors, and invalid response structures never become zero', async t => {
@@ -114,7 +132,8 @@ test('rate limits survive force refresh and metadata signals until GitHub allows
   await refreshCommentCount('limited', true)
   await receiveDiscussionCount('limited', metadata(2, 3))
   assert.equal(calls, 1)
-  assert.deepEqual(getCommentState('limited'), unknown, 'partial widget replies are not a complete total')
+  assert.deepEqual(getCommentState('limited'), outdated)
+  assert.equal(commentCountDisplay(getCommentState('limited'), 0).text, '评论', 'do not reuse a stale zero after a comment')
   receiveDiscussionNotFound('no-discussion')
   assert.deepEqual(getCommentState('no-discussion'), { count: 0, status: 'ready' })
   assert.deepEqual(getCommentState('unverified'), unknown)
