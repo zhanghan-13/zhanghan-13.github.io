@@ -278,6 +278,7 @@ h1,h2,h3,p { margin:0; }
 .article-tags { display:flex; flex-wrap:wrap; gap:8px; }
 .article-body { display:flow-root; font-size:17px; line-height:1.95; overflow-wrap:anywhere; }
 .article-body p { margin:1em 0; }
+.article-body p.legacy-indent { text-indent:2em; }
 .article-body h2 { font-size:25px; font-weight:600; margin:1.5em 0 .5em; line-height:1.5; }
 .article-body h3 { font-size:20px; font-weight:600; margin:1.4em 0 .5em; }
 .article-body h4 { font-size:18px; font-weight:600; margin:1.3em 0 .4em; }
