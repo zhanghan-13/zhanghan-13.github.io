@@ -131,6 +131,20 @@ for (const { data, body } of published) {
   const $ = documents.get(path)
   assert(Boolean($), `${pathname}: article output could not be parsed`)
   if (!$) continue
+  const publishedAt = data.publishedAt ?? data.date
+  const times = $('.article-heading .post-dates time')
+  const expected = [publishedAt, data.updatedAt].filter(Boolean)
+  assert(times.length === expected.length, `${pathname}: unexpected number of publication or update times`)
+  expected.forEach((value, index) => {
+    const time = times.eq(index)
+    const display = value.slice(0, 16).replaceAll('-', '.').replace('T', ' ')
+    const label = index === 0 ? '发布于' : '更新于'
+    assert(time.attr('datetime') === value && time.parent().text().trim() === `${label} ${display}`, `${pathname}: incorrect ${label} timestamp`)
+  })
+  const structured = JSON.parse($('script[type="application/ld+json"]').first().text())
+  assert(structured.datePublished === publishedAt && structured.dateModified === data.updatedAt, `${pathname}: inconsistent JSON-LD dates`)
+  assert($('meta[property="article:published_time"]').attr('content') === publishedAt, `${pathname}: inconsistent published_time`)
+  assert($('meta[property="article:modified_time"]').attr('content') === data.updatedAt, `${pathname}: inconsistent modified_time`)
   const article = $('.article-body')
   assert(article.length === 1, `${pathname}: expected one .article-body container`)
   const articleHeadings = article.find('h1,h2,h3,h4,h5,h6').toArray()
@@ -196,8 +210,12 @@ const rssPath = outputPath('/rss.xml')
 assert(Boolean(rssPath), 'Missing /rss.xml')
 if (rssPath) {
   const rss = load(readFileSync(rssPath, 'utf8'), { xmlMode: true })
-  const links = new Set(rss('item > link').toArray().map(node => rss(node).text().trim()))
-  for (const { data } of published) assert(links.has(site + postPath(data.id)), `RSS missing article ${data.id}`)
+  const links = new Map(rss('item').toArray().map(item => [rss(item).find('link').text().trim(), rss(item).find('pubDate').text()]))
+  for (const { data } of published) {
+    const link = site + postPath(data.id)
+    assert(links.has(link), `RSS missing article ${data.id}`)
+    if (data.publishedAt) assert(Date.parse(links.get(link)) === Date.parse(data.publishedAt), `RSS incorrect publication time for ${data.id}`)
+  }
   for (const { data } of drafts) assert(!links.has(site + postPath(data.id)), `RSS contains draft ${data.id}`)
 }
 

@@ -1,14 +1,27 @@
 ---
 import CommentCount from '@/components/CommentCount'
 import { categoryUrl } from '@/lib/categories'
+import { formatArticleTime } from '@/lib/post-time'
 import type { PostSummary } from '@/lib/types'
-interface Props { post: PostSummary; showTags?: boolean }
-const { post, showTags = false } = Astro.props
+interface Props { post: PostSummary; showTags?: boolean; detail?: boolean }
+const { post, showTags = false, detail = false } = Astro.props
+const published = post.publishedAt ?? post.date
 ---
 <div class="post-meta">
-  <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
-  {post.category && <><span aria-hidden="true">·</span><a class="post-category" href={categoryUrl(post.category)}>{post.category}</a></>}
-  <span aria-hidden="true">·</span><span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
-  <span aria-hidden="true">·</span><CommentCount postId={post.id} initialCount={post.commentCount} client:load />
+  {detail ? (
+    <div class="post-dates">
+      <span>发布于 <time datetime={published}>{formatArticleTime(published)}</time></span>
+      {post.updatedAt && <>
+        <span class="date-separator" aria-hidden="true">·</span>
+        <span>更新于 <time datetime={post.updatedAt}>{formatArticleTime(post.updatedAt)}</time></span>
+      </>}
+    </div>
+  ) : <time datetime={published}>{formatArticleTime(post.date)}</time>}
+  <span class="facts-separator" aria-hidden="true">·</span>
+  <div class="post-facts">
+    {post.category && <><a class="post-category" href={categoryUrl(post.category)}>{post.category}</a><span aria-hidden="true">·</span></>}
+    <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
+    <span aria-hidden="true">·</span><CommentCount postId={post.id} initialCount={post.commentCount} client:load />
+  </div>
   {showTags && post.tags.length > 0 && <span class="post-tags">{post.tags.slice(0, 2).join(' / ')}</span>}
 </div>

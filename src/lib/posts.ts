@@ -13,7 +13,7 @@ const buildCounts = import.meta.env.PROD ? fetchAllCounts().catch(error => {
 
 export async function getPosts() {
   return (await getCollection('posts', ({ data }) => !data.draft))
-    .sort((a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id))
+    .sort((a, b) => (b.data.publishedAt ?? b.data.date).localeCompare(a.data.publishedAt ?? a.data.date) || a.id.localeCompare(b.id))
 }
 
 export async function getPostSummaries(): Promise<PostSummary[]> {
@@ -22,6 +22,8 @@ export async function getPostSummaries(): Promise<PostSummary[]> {
     id: post.id,
     title: post.data.title,
     date: post.data.date,
+    publishedAt: post.data.publishedAt,
+    updatedAt: post.data.updatedAt,
     excerpt: post.data.excerpt,
     category: post.data.category,
     tags: post.data.tags,

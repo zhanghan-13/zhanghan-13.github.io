@@ -25,12 +25,12 @@ const legacy = post.data.legacySlug ? renderLegacyArticle(post.body!, post.data.
 const legacyHtml = legacy?.html
 const headings = legacy ? legacy.headings : markdownHeadings.map(heading => ({ id: heading.slug, text: heading.text, level: heading.depth }))
 ---
-<SiteLayout title={post.data.title} description={post.data.excerpt} article={{ title: post.data.title, date: post.data.date }}>
+<SiteLayout title={post.data.title} description={post.data.excerpt} article={summary}>
   <div class:list={['article-layout', { 'without-toc': headings.length === 0 }]}>
     {headings.length > 0 && <aside class="article-sidebar"><div class="toc-panel"><h2>目录</h2><ArticleToc headings={headings} /></div></aside>}
     <main id="main" tabindex="-1" class="page article-page">
       <a class="article-back" href="/"><ArrowLeft aria-hidden="true" />返回博客</a>
-      <header class="article-heading"><h1>{post.data.title}</h1><PostMeta post={summary} /><div class="article-tags">{post.data.tags.slice(0, 5).map(tag => <Badge variant="secondary">{tag}</Badge>)}</div></header>
+      <header class="article-heading"><h1>{post.data.title}</h1><PostMeta post={summary} detail /><div class="article-tags">{post.data.tags.slice(0, 5).map(tag => <Badge variant="secondary">{tag}</Badge>)}</div></header>
       {headings.length > 0 && <details class="mobile-toc">
         <summary>目录<span class="toc-current"></span></summary>
         <ArticleToc headings={headings} />

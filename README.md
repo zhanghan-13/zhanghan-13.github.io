@@ -21,19 +21,23 @@ npm run dev
 npm run new-post -- my-article "文章标题"
 ```
 
-在 `src/content/posts/my-article.md` 写 Markdown 正文。填写标题、上海日历日期、摘要、分类和标签；完成后把 `draft: true` 改为 `draft: false`。草稿不会出现在构建、搜索、RSS 或统计里。推送到 `main` 后，Actions 自动检查并发布。
+在 `src/content/posts/my-article.md` 写 Markdown 正文。填写标题、日期、摘要、分类和标签。发布时把 `draft: true` 改为 `draft: false`。草稿不会出现在构建、搜索、RSS 或统计里。推送到 `main` 后，Actions 自动检查并发布。
 
 ```yaml
 ---
 id: my-article
 title: 文章标题
 date: "2026-10-18"
+publishedAt: "2026-10-18T20:45:31+08:00"
+updatedAt: "2026-10-19T01:03:00+08:00"
 excerpt: 文章摘要
 category: 后端
 tags: [Java, Redis]
 draft: false
 ---
 ```
+
+时间统一使用北京时间。手动发布时将 `date` 设为首发当天，`publishedAt` 填首次发布时间，首次发布省略 `updatedAt`。日后修改标题或正文并发布时只更新 `updatedAt`，归档和统计始终使用首发日期。仅知道日期的旧文保留 `date`，可在之后修订时单独添加 `updatedAt`。时间都需要加引号，使用上例的时区和秒数格式。
 
 图片放在 `public/images/`，正文引用 `![图片说明](/images/example.png)`。代码块使用 Markdown 围栏并标注语言，如 `java`、`typescript` 或 `bash`。字数从全文自动计算，包含可见代码，中文汉字和英文/数字词各计一。目录按正文标题生成。所有本地图片支持点击预览。
 

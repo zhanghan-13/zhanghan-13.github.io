@@ -360,6 +360,7 @@ html { scroll-padding-top:108px; }
 .social-links a svg { color:var(--foreground); }
 .intro-summary { margin-top:12px; }
 .post-meta { column-gap:8px; row-gap:6px; }
+.post-facts { display:contents; }
 .post-tags { flex-basis:auto; margin-left:auto; }
 .page-heading { align-items:center; }
 .month-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; }
@@ -399,6 +400,16 @@ html { scroll-padding-top:108px; }
 .article-heading { margin-top:22px; }
 .article-heading h1 { margin:0 0 18px; }
 .article-heading .post-meta { margin-top:0; }
+.post-dates, .article-heading .post-facts { display:flex; flex-wrap:wrap; gap:inherit; align-items:center; }
+.post-dates span { white-space:nowrap; }
+@media(max-width:680px) {
+  .article-heading .post-dates { width:100%; }
+  .article-heading .facts-separator { display:none; }
+}
+@media(max-width:460px) {
+  .post-dates { flex-direction:column; align-items:flex-start; }
+  .post-dates .date-separator { display:none; }
+}
 .article-tags { margin-top:18px; }
 .article-sidebar { grid-column:1; min-width:0; }
 .toc-panel { position:sticky; top:106px; display:flex; flex-direction:column; max-height:calc(100dvh - 132px); padding:10px 12px 12px 0; }
