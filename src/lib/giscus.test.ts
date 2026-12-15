@@ -34,7 +34,7 @@ test('show verified counts including zero, never a dash that looks like one comm
   assert.deepEqual(commentCountDisplay(getCommentState('older'), 0), { text: '3 条评论' })
   t.mock.method(globalThis, 'fetch', async () => json({}, 503))
   await refreshCommentCount(post, true)
-  assert.equal(commentCountDisplay(getCommentState('older'), 0).text, '评论', 'a later failure must not restore the old zero')
+  assert.deepEqual(commentCountDisplay(getCommentState('older'), 0), { text: '3 条评论', hint: '上次获取的评论数' })
 })
 
 test('all articles share one unauthenticated REST request and fresh cached results', async t => {
@@ -93,9 +93,9 @@ test('pagination reads the entire list before publishing counts or missing-term 
     return page === 1 ? json(Array.from({ length: 100 }, (_, i) => item(`partial-${i}`, i, i + 1))) : json({ message: 'rate limited' }, 429)
   })
   await refreshCommentCount('partial-absent', true)
-  assert.deepEqual(getCommentState('partial-absent'), outdated)
-  assert.deepEqual(getCommentState('partial-1'), outdated, 'partial data must not look complete')
-  assert.deepEqual(getCommentState('page-two'), outdated, 'a failed refresh must not masquerade as current data')
+  assert.deepEqual(getCommentState('partial-absent'), { count: 0, status: 'cached' })
+  assert.deepEqual(getCommentState('partial-1'), { count: 0, status: 'cached' }, 'ignore an incomplete second fetch')
+  assert.deepEqual(getCommentState('page-two'), { count: 21, status: 'cached' }, 'keep the last complete list with an explicit hint')
 })
 
 test('HTTP errors, network errors, and invalid response structures never become zero', async t => {
@@ -141,6 +141,44 @@ test('rate limits survive force refresh and metadata signals until GitHub allows
   await refreshCommentCount('limited')
   assert.equal(calls, 2)
   assert.deepEqual(getCommentState('limited'), { count: 8, status: 'ready' })
+})
+
+test('first widget message keeps a compatible build snapshot before and after throttling', async t => {
+  const request = t.mock.method(globalThis, 'fetch', async () => json({}, 429))
+  const pending = refreshCommentCount('early')
+  await receiveDiscussionCount('early', metadata(2, 3), 8)
+  await pending
+  await receiveDiscussionCount('late', metadata(2, 3), 8)
+  for (const id of ['early', 'late']) {
+    assert.deepEqual(commentCountDisplay(getCommentState(id), 8), { text: '8 条评论', hint: '上次发布时的评论数' })
+  }
+  await receiveDiscussionCount('late', metadata(3, 3), 8)
+  assert.deepEqual(getCommentState('late'), outdated, 'a later change invalidates that article only')
+  await receiveDiscussionCount('new-comment', metadata(1, 0), 0)
+  assert.deepEqual(getCommentState('new-comment'), outdated)
+  assert.equal(request.mock.callCount(), 1)
+})
+
+test('secondary rate limiting respects Retry-After and preserves the last complete result', async t => {
+  let now = 2_000_000_000_000
+  let calls = 0
+  t.mock.method(Date, 'now', () => now)
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++
+    if (calls === 2) return new Response(null, { status: 403, headers: {
+      'retry-after': '180', 'x-ratelimit-remaining': '100', 'x-ratelimit-reset': String((now + 1000_000) / 1000),
+    } })
+    return json([item('retry', calls)])
+  })
+  await refreshCommentCount('retry')
+  await refreshCommentCount('retry', true)
+  now += 179_999
+  await refreshCommentCount('retry', true)
+  assert.deepEqual(getCommentState('retry'), { count: 1, status: 'cached' })
+  assert.equal(calls, 2)
+  now++
+  await refreshCommentCount('retry')
+  assert.deepEqual(getCommentState('retry'), { count: 3, status: 'ready' })
 })
 
 test('confirmed empty widget stays zero after a failed request, and creation invalidates that zero', async t => {

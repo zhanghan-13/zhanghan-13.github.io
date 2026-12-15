@@ -1,15 +1,14 @@
 import { getCollection } from 'astro:content'
-import { discussionTerm, fetchAllCounts } from './giscus'
+import { buildCommentSnapshot } from './comment-snapshot'
 import type { PostSummary } from './types'
 import { countWords, getPostBodyHtml } from './post-metrics'
 
 export { countWords, getPostBodyHtml } from './post-metrics'
 
 // Share one complete snapshot across static pages. A failed request is not an empty list.
-const buildCounts = import.meta.env.PROD ? fetchAllCounts().catch(error => {
-  console.warn('Skipping the comment count snapshot:', error.message)
-  return null
-}) : null
+const buildCounts = import.meta.env.PROD
+  ? buildCommentSnapshot(import.meta.env.SITE, process.env.BLOG_COMMENTS_TOKEN)
+  : null
 
 export async function getPosts() {
   return (await getCollection('posts', ({ data }) => !data.draft))
@@ -28,7 +27,7 @@ export async function getPostSummaries(): Promise<PostSummary[]> {
     category: post.data.category,
     tags: post.data.tags,
     wordCount: countWords(getPostBodyHtml(post)),
-    commentCount: counts ? counts.get(discussionTerm(post.id)) ?? 0 : undefined,
+    commentCount: counts?.(post.id),
   }))
 }
 

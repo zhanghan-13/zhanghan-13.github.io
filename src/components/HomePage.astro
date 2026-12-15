@@ -2,33 +2,17 @@
 import SiteLayout from '@/layouts/SiteLayout.astro'
 import ProfileIntro from './ProfileIntro'
 import PostRows from './PostRows.astro'
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import { buildYearMonths, getWritingTotals, getWritingYears, monthLevel, todayInShanghai } from '@/lib/monthly'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { getPostSummaries } from '@/lib/posts'
 interface Props { page?: number }
 const { page = 1 } = Astro.props
 const posts = await getPostSummaries()
-const asOf = todayInShanghai()
-const totals = getWritingTotals(posts, asOf)
-const recentMonths = getWritingYears(posts, asOf).slice(0, 4).reverse()
-  .flatMap(year => buildYearMonths(year, posts, { asOf }))
 const lastPage = Math.ceil(posts.length / 8)
 const pageUrl = (value: number) => value === 1 ? '/#recent-posts' : `/page/${value}/#recent-posts`
 ---
 <SiteLayout title={page === 1 ? '博客' : `博客 · 第 ${page} 页`}>
   <main id="main" tabindex="-1" class="page home-page">
     <ProfileIntro client:load />
-    <a class="writing-summary" href="/writing/">
-      <dl>
-        <div><dt>已发布</dt><dd>{totals.postCount.toLocaleString('zh-CN')} <span>篇</span></dd></div>
-        <div><dt>累计字数</dt><dd>{totals.wordCount.toLocaleString('zh-CN')} <span>字</span></dd></div>
-      </dl>
-      <span class="summary-months" aria-hidden="true">
-        {recentMonths.map(month => <span data-level={monthLevel(month.count)}
-          title={`${month.year} 年 ${month.month} 月 · ${month.start > asOf ? '尚未开始' : month.count + ' 篇'}`} />)}
-      </span>
-      <span class="summary-link">写作统计 <ArrowRight aria-hidden="true" /></span>
-    </a>
     <section id="recent-posts" class="recent-posts">
       <div class="section-heading"><h2>最近文章</h2></div>
       <PostRows posts={posts.slice((page - 1) * 8, page * 8)} />

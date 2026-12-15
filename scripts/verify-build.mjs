@@ -55,7 +55,19 @@ const drafts = posts.filter(post => post.data.draft)
 assert(new Set(posts.map(post => post.data.id)).size === posts.length, 'Source articles contain duplicate IDs')
 const documents = new Map()
 const htmlPaths = walk(dist, '.html')
+if (process.env.BLOG_COMMENTS_TOKEN) {
+  for (const path of walk(dist, '')) {
+    if (readFileSync(path).includes(process.env.BLOG_COMMENTS_TOKEN)) {
+      throw new Error('A build-only credential was found in the Pages artifact')
+    }
+  }
+}
 for (const path of htmlPaths) documents.set(path, load(readFileSync(path, 'utf8')))
+const snapshot = JSON.parse(readFileSync(join(dist, 'comment-counts.json'), 'utf8')).counts
+const publishedIds = new Set(published.map(post => post.data.id))
+for (const [id, count] of Object.entries(snapshot)) {
+  assert(publishedIds.has(id) && Number.isSafeInteger(count) && count >= 0, 'Invalid published comment count for ' + id)
+}
 let internalLinks = 0
 let localImages = 0
 let legacyImages = 0
@@ -64,6 +76,13 @@ let legacyCodeBlocks = 0
 for (const [path, $] of documents) {
   const url = pageUrl(path)
   const label = url.pathname
+  assert($('.writing-summary').length === (label === '/writing/' ? 1 : 0), `${label}: misplaced or missing writing summary`)
+  $('.comment-count').each((_, element) => {
+    const node = $(element)
+    const id = node.attr('data-post-id')
+    const expected = Object.hasOwn(snapshot, id) ? `${snapshot[id]} 条评论` : '评论'
+    assert(node.clone().children().remove().end().text().trim() === expected, `${label}: incorrect static comment count for ${id}`)
+  })
   const canonical = $('link[rel="canonical"]')
   assert(canonical.length === 1, `${label}: expected one canonical link`)
   assert(canonical.attr('href') === url.href, `${label}: canonical must be ${url.href}, received ${canonical.attr('href')}`)

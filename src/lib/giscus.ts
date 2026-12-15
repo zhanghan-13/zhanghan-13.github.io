@@ -11,7 +11,7 @@ export const giscusConfig = {
 
 // Keep the same identifier when the production domain or URL structure changes.
 export const discussionTerm = (postId: string) => `post/${postId}`
-export type CommentState = { count: number | null; status: 'loading' | 'ready' | 'unavailable' | 'outdated' }
+export type CommentState = { count: number | null; status: 'loading' | 'ready' | 'cached' | 'unavailable' | 'outdated' }
 const initial: CommentState = { count: null, status: 'loading' }
 const states = new Map<string, CommentState>()
 const listeners = new Set<() => void>()
@@ -22,7 +22,7 @@ const cacheDuration = 300_000
 const pageSize = 100
 const maxPages = 20
 let counts: Map<string, number> | null = null
-let hasLiveCounts = false
+let cachedCounts: Map<string, number> | null = null
 let lastAttemptAt: number | null = null
 let retryAt = 0
 let rateLimitedUntil = 0
@@ -33,6 +33,7 @@ let metadataRefresh: Promise<void> | null = null
 let metadataDirty = false
 
 export function commentCountDisplay({ count, status }: CommentState, initialCount?: number) {
+  if (count !== null && status === 'cached') return { text: `${count} 条评论`, hint: '上次获取的评论数' }
   if (count !== null) return { text: `${count} 条评论` }
   if (initialCount !== undefined && status !== 'outdated') {
     return { text: `${initialCount} 条评论`, hint: '上次发布时的评论数' }
@@ -42,11 +43,11 @@ export function commentCountDisplay({ count, status }: CommentState, initialCoun
 
 function cachedState(postId: string): CommentState {
   if ((confirmedEmpty.get(postId) ?? 0) > Date.now()) return { count: 0, status: 'ready' }
-  // Never fall back to the build snapshot after seeing newer data on this page.
-  if (invalidated.has(postId) || (!counts && (hasLiveCounts || confirmedEmpty.has(postId)))) {
+  if (invalidated.has(postId) || (!counts && confirmedEmpty.has(postId))) {
     return { count: null, status: 'outdated' }
   }
   if (counts) return { count: counts.get(discussionTerm(postId)) ?? 0, status: 'ready' }
+  if (cachedCounts) return { count: cachedCounts.get(discussionTerm(postId)) ?? 0, status: 'cached' }
   return lastAttemptAt === null ? initial : { count: null, status: 'unavailable' }
 }
 
@@ -60,7 +61,6 @@ function restoreCache() {
   const cached = readCommentCache(storage(), Date.now(), giscusConfig.repo, giscusConfig.categoryId)
   if (!cached) return
   counts = cached.counts
-  hasLiveCounts = counts !== null
   lastAttemptAt = cached.attemptedAt
   retryAt = cached.retryAt
   if (!counts) rateLimitedUntil = retryAt
@@ -95,7 +95,7 @@ function isDiscussionUrl(value: unknown) {
 }
 
 /** Widget metadata is a change signal; REST counts include both comments and replies. */
-export function receiveDiscussionCount(postId: string, discussion: unknown): Promise<void> {
+export function receiveDiscussionCount(postId: string, discussion: unknown, initialCount?: number): Promise<void> {
   if (!discussion || typeof discussion !== 'object') return Promise.resolve()
   const value = discussion as {
     url?: unknown; title?: unknown; totalCommentCount?: unknown; totalReplyCount?: unknown
@@ -115,11 +115,11 @@ export function receiveDiscussionCount(postId: string, discussion: unknown): Pro
   if (previousSignature === signature) return metadataRefresh ?? pending ?? Promise.resolve()
   metadataSignatures.set(postId, signature)
   restoreCache()
-  // The first iframe message on a new page is not evidence of a change. Reuse
-  // the fresh complete list if it covers the widget's partial lower bound.
-  if (previousSignature === undefined && !pending && counts && Date.now() < retryAt &&
-      !confirmedEmpty.has(postId) && !invalidated.has(postId) &&
-      (counts.get(discussionTerm(postId)) ?? 0) >= value.totalCommentCount + value.totalReplyCount) {
+  // The first message is a lower bound, not a change. A partial reply list
+  // must not invalidate a compatible snapshot while GitHub is unavailable.
+  const knownCount = cachedState(postId).count ?? initialCount
+  if (previousSignature === undefined && !confirmedEmpty.has(postId) && !invalidated.has(postId) &&
+      knownCount !== undefined && knownCount >= value.totalCommentCount + value.totalReplyCount) {
     return Promise.resolve()
   }
   confirmedEmpty.delete(postId)
@@ -140,20 +140,21 @@ export function receiveDiscussionCount(postId: string, discussion: unknown): Pro
   return metadataRefresh
 }
 
-export async function fetchAllCounts(): Promise<Map<string, number>> {
+export async function fetchAllCounts(request: typeof fetch = fetch): Promise<Map<string, number>> {
   const next = new Map<string, number>()
   const seenNumbers = new Set<number>()
   for (let page = 1; page <= maxPages; page++) {
     const params = new URLSearchParams({ per_page: String(pageSize), page: String(page) })
-    const response = await fetch(`https://api.github.com/repos/${giscusConfig.repo}/discussions?${params}`, {
+    const response = await request(`https://api.github.com/repos/${giscusConfig.repo}/discussions?${params}`, {
       credentials: 'omit', signal: AbortSignal.timeout(12_000),
       headers: { Accept: 'application/vnd.github+json' },
     })
     if (!response.ok) {
-      const limited = response.status === 429 || (response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0')
+      const exhausted = response.headers.get('x-ratelimit-remaining') === '0'
+      const limited = response.status === 429 || (response.status === 403 && (exhausted || response.headers.has('retry-after')))
       if (limited) {
         const now = Date.now()
-        const reset = Number(response.headers.get('x-ratelimit-reset')) * 1000
+        const reset = exhausted ? Number(response.headers.get('x-ratelimit-reset')) * 1000 : 0
         const after = Number(response.headers.get('retry-after')) * 1000
         const retry = Math.min(now + 3_600_000, Math.max(now + 60_000, Number.isFinite(reset) ? reset : 0, Number.isFinite(after) ? now + after : 0))
         throw Object.assign(new Error('GitHub Discussions rate limited'), { retryAt: retry })
@@ -190,12 +191,14 @@ export function refreshCommentCount(postId: string, force = false): Promise<void
     const version = metadataVersion
     try {
       counts = await fetchAllCounts()
-      hasLiveCounts = true
+      cachedCounts = null
       retryAt = Date.now() + cacheDuration
       rateLimitedUntil = 0
       if (metadataVersion === version) invalidated.clear()
     }
     catch (error) {
+      // Do not write stale results to storage as a new successful fetch.
+      cachedCounts = counts ?? cachedCounts
       counts = null
       const limitedUntil = (error as { retryAt?: number })?.retryAt
       retryAt = limitedUntil ?? Date.now() + 30_000

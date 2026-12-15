@@ -38,7 +38,7 @@ const headings = legacy ? legacy.headings : markdownHeadings.map(heading => ({ i
       {legacyHtml !== undefined ? <div class="article-body" set:html={legacyHtml} /> : <div class="article-body"><Content /></div>}
       <ArticleEnhancements postId={post.id} client:load />
       {post.data.imageOmitted && <p class="article-note">此篇部分配图尚未恢复。</p>}
-      <Comments postId={post.id} client:load />
+      <Comments postId={post.id} initialCount={summary.commentCount} client:load />
       <Separator />
       <nav class="adjacent-posts" aria-label="相邻文章">
         {index > 0 && <a href={postUrl(posts[index - 1].id)}><span>较新一篇</span><strong>{posts[index - 1].title}</strong></a>}

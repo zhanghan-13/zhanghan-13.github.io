@@ -8,7 +8,7 @@ import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empt
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { buildYearMonths, getDefaultWritingYear, getMonthStats, getWritingYears, monthLevel, todayInShanghai } from '@/lib/monthly'
+import { buildYearMonths, getDefaultWritingYear, getMonthStats, getWritingTotals, getWritingYears, monthLevel, todayInShanghai } from '@/lib/monthly'
 import { cn } from '@/lib/utils'
 import type { PostSummary } from '@/lib/types'
 
@@ -18,6 +18,10 @@ export default function WritingStats({ posts, asOf = todayInShanghai() }: { post
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null)
   const grid = useRef<HTMLDivElement>(null)
   const years = useMemo(() => getWritingYears(posts, today), [posts, today])
+  const totals = useMemo(() => getWritingTotals(posts, today), [posts, today])
+  const recentYears = useMemo(() => years.slice(0, 4).reverse().map(value => ({
+    year: value, months: buildYearMonths(value, posts, { asOf: today }),
+  })), [years, posts, today])
   const months = useMemo(() => buildYearMonths(year, posts, { asOf: today }), [year, posts, today])
   const stats = useMemo(() => getMonthStats(months), [months])
   const selected = months.find(month => month.month === selectedMonth) ?? months.reduce((best, month) => month.count > best.count ? month : best, months[0])
@@ -63,8 +67,27 @@ export default function WritingStats({ posts, asOf = todayInShanghai() }: { post
   }
 
   return <TooltipProvider delayDuration={220}><main id="main" tabIndex={-1} className="page writing-page">
-    <div className="page-heading"><h1>写作统计</h1><NativeSelect aria-label="选择年份" value={year} onChange={event => select(Number(event.target.value), null)}>{years.map(value => <NativeSelectOption key={value} value={value}>{value} 年</NativeSelectOption>)}</NativeSelect></div>
-    <dl className="writing-stats">
+    <div className="page-heading"><h1>写作统计</h1></div>
+    <section className="writing-summary" aria-label="历年累计">
+      <dl>
+        <div><dt>累计发文</dt><dd>{totals.postCount.toLocaleString('zh-CN')} <span>篇</span></dd></div>
+        <div><dt>累计字数</dt><dd>{totals.wordCount.toLocaleString('zh-CN')} <span>字</span></dd></div>
+      </dl>
+      <div className="summary-months" aria-hidden="true">
+        {recentYears.map(row => <div key={row.year}>
+          {row.year}
+          {row.months.map(month => <span key={month.key} data-level={monthLevel(month.count)}
+            title={`${month.year} 年 ${month.month} 月 · ${month.start > today ? '尚未开始' : month.count + ' 篇'}`} />)}
+        </div>)}
+      </div>
+    </section>
+    <div className="section-heading annual-heading">
+      <h2>年度统计</h2>
+      <NativeSelect aria-label="选择年份" value={year} onChange={event => select(Number(event.target.value), null)}>
+        {years.map(value => <NativeSelectOption key={value} value={value}>{value} 年</NativeSelectOption>)}
+      </NativeSelect>
+    </div>
+    <dl className="writing-stats" aria-label={`${year} 年`}>
       <div><dt>发布文章</dt><dd>{stats.total}<span>篇</span></dd></div>
       <div><dt>有更新的月份</dt><dd>{stats.activeMonths}<span>个月</span></dd></div>
       <div><dt>单月最多</dt><dd>{stats.maxMonth}<span>篇</span></dd></div>

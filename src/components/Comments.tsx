@@ -4,11 +4,13 @@ import { Button } from '@/components/ui/button'
 import { discussionTerm, giscusConfig, receiveDiscussionCount, receiveDiscussionNotFound, refreshCommentCount } from '@/lib/giscus'
 import './comments.css'
 
-export default function Comments({ postId }: { postId: string }) {
-  return <CommentSection key={postId} postId={postId} />
+interface Props { postId: string; initialCount?: number }
+
+export default function Comments({ postId, initialCount }: Props) {
+  return <CommentSection key={postId} postId={postId} initialCount={initialCount} />
 }
 
-function CommentSection({ postId }: { postId: string }) {
+function CommentSection({ postId, initialCount }: Props) {
   const root = useRef<HTMLElement>(null)
   // The server and hydration render agree; the actual preference is read after mount.
   const [dark, setDark] = useState(false)
@@ -35,7 +37,7 @@ function CommentSection({ postId }: { postId: string }) {
       const message = event.data?.giscus
       if (!message || typeof message !== 'object') return
       if (message.discussion) {
-        void receiveDiscussionCount(postId, message.discussion)
+        void receiveDiscussionCount(postId, message.discussion, initialCount)
         setWidgetError(false)
       }
       if (message.error === 'Discussion not found') {
@@ -49,7 +51,7 @@ function CommentSection({ postId }: { postId: string }) {
       observer.disconnect()
       window.removeEventListener('message', receive)
     }
-  }, [postId])
+  }, [postId, initialCount])
 
   async function retry() {
     setRetrying(true)
