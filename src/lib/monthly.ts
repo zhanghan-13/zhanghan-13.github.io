@@ -43,6 +43,16 @@ function eligiblePosts<T extends DatedPost>(posts: T[], asOf: string): T[] {
   })
 }
 
+export function getWritingTotals(posts: (DatedPost & { wordCount: number })[], asOf = todayInShanghai()) {
+  const published = eligiblePosts(posts, asOf)
+  return {
+    postCount: published.length,
+    wordCount: published.reduce((total, post) => total + post.wordCount, 0),
+  }
+}
+
+export const monthLevel = (count: number) => count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4
+
 export function buildYearMonths<T extends DatedPost>(year: number, posts: T[], options: { asOf?: string } = {}): Month<T>[] {
   if (!Number.isInteger(year) || year < 1 || year > 9998) throw new RangeError('Invalid calendar year')
   const prefix = String(year).padStart(4, '0')

@@ -32,4 +32,4 @@ export async function getPostSummaries(): Promise<PostSummary[]> {
   }))
 }
 
-export const postUrl = (id: string) => `/posts/${encodeURIComponent(id)}/`
+export { postUrl } from './post-url'

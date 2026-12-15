@@ -1,9 +1,21 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildYearMonths, getDefaultWritingYear, getMonthStats, getWritingYears, todayInShanghai } from './monthly.ts'
+import { buildYearMonths, getDefaultWritingYear, getMonthStats, getWritingTotals, getWritingYears, todayInShanghai } from './monthly.ts'
 import type { DatedPost } from './monthly.ts'
 
 const fixture = (id: string, date: string, extra: Partial<DatedPost> = {}): DatedPost => ({ id, date, title: id, ...extra })
+
+test('writing totals include every published year and count each article once', () => {
+  const posts = [
+    { ...fixture('old', '2023-01-01'), wordCount: 1234 },
+    { ...fixture('old', '2023-01-01'), wordCount: 1234 },
+    { ...fixture('new', '2026-12-16'), wordCount: 50 },
+    { ...fixture('draft', '2026-10-12', { draft: true }), wordCount: 77 },
+    { ...fixture('later', '2026-12-17'), wordCount: 20 },
+  ]
+  assert.deepEqual(getWritingTotals(posts, '2026-12-16'), { postCount: 2, wordCount: 1284 })
+  assert.deepEqual(getWritingTotals(posts, '2022-12-31'), { postCount: 0, wordCount: 0 })
+})
 
 test('calendar boundaries and leap days retain their publishing month', () => {
   const posts = [fixture('leap', '2024-02-29'), fixture('dec', '2024-12-31'), fixture('jan', '2025-01-01')]

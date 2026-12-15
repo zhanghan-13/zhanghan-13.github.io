@@ -1,5 +1,5 @@
 ---
-import CommentCount from '@/components/CommentCount'
+import PostCounts from '@/components/PostCounts'
 import { categoryUrl } from '@/lib/categories'
 import { formatArticleTime } from '@/lib/post-time'
 import type { PostSummary } from '@/lib/types'
@@ -20,8 +20,8 @@ const published = post.publishedAt ?? post.date
   <span class="facts-separator" aria-hidden="true">·</span>
   <div class="post-facts">
     {post.category && <><a class="post-category" href={categoryUrl(post.category)}>{post.category}</a><span aria-hidden="true">·</span></>}
-    <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
-    <span aria-hidden="true">·</span><CommentCount postId={post.id} initialCount={post.commentCount} client:load />
+    <span class="word-count">{post.wordCount.toLocaleString('zh-CN')} 字</span>
+    <span aria-hidden="true">·</span><PostCounts postId={post.id} initialCount={post.commentCount} detail={detail} client:load />
   </div>
   {showTags && post.tags.length > 0 && <span class="post-tags">{post.tags.slice(0, 2).join(' / ')}</span>}
 </div>

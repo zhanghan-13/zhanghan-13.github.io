@@ -356,11 +356,23 @@ html { scroll-padding-top:108px; }
 .profile-copy { min-width:0; }
 .profile-avatar-link { flex-shrink:0; border-radius:50%; }
 .profile-avatar { width:128px; height:128px; }
+.home-page .introduction { padding-bottom:30px; }
+.writing-summary { display:flex; align-items:center; gap:28px; margin-bottom:42px; padding:18px 26px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--muted-foreground); font-size:13px; }
+.writing-summary dl { display:flex; flex-wrap:wrap; row-gap:14px; margin:0 auto 0 0; }
+.writing-summary dl>div+div { margin-left:clamp(24px,5vw,64px); padding-left:clamp(24px,5vw,64px); border-left:1px solid var(--border); }
+.writing-summary dd { margin:5px 0 0; color:var(--foreground); font-size:24px; line-height:1.15; font-weight:550; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.writing-summary dd span { color:var(--muted-foreground); font-size:13px; font-weight:400; }
+.summary-months { display:grid; grid-template-columns:repeat(12,8px); gap:3px; }
+.summary-months span { height:8px; border-radius:2px; background:var(--cell-color); }
+.summary-link { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+.summary-link svg { width:16px; height:16px; }
+.writing-summary:is(:hover,:focus-visible) .summary-link { color:var(--foreground); text-decoration:underline; }
 .social-links { gap:8px; margin:16px 0 0 -10px; }
 .social-links a svg { color:var(--foreground); }
 .intro-summary { margin-top:12px; }
-.post-meta { column-gap:8px; row-gap:6px; }
-.post-facts { display:contents; }
+.post-meta { --meta-gap:8px; gap:6px var(--meta-gap); }
+.post-facts { display:flex; align-items:center; flex-wrap:wrap; gap:inherit; }
+.post-counts { display:inline-flex; align-items:center; gap:var(--meta-gap); white-space:nowrap; }
 .post-tags { flex-basis:auto; margin-left:auto; }
 .page-heading { align-items:center; }
 .month-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; }
@@ -400,7 +412,7 @@ html { scroll-padding-top:108px; }
 .article-heading { margin-top:22px; }
 .article-heading h1 { margin:0 0 18px; }
 .article-heading .post-meta { margin-top:0; }
-.post-dates, .article-heading .post-facts { display:flex; flex-wrap:wrap; gap:inherit; align-items:center; }
+.post-dates { display:flex; flex-wrap:wrap; gap:inherit; align-items:center; }
 .post-dates span { white-space:nowrap; }
 @media(max-width:680px) {
   .article-heading .post-dates { width:100%; }
@@ -409,6 +421,8 @@ html { scroll-padding-top:108px; }
 @media(max-width:460px) {
   .post-dates { flex-direction:column; align-items:flex-start; }
   .post-dates .date-separator { display:none; }
+  .post-list .post-facts { width:100%; }
+  .post-list .facts-separator { display:none; }
 }
 .article-tags { margin-top:18px; }
 .article-sidebar { grid-column:1; min-width:0; }
@@ -449,6 +463,13 @@ html { scroll-padding-top:108px; }
  .introduction h1 { font-size:30px; }
  .intro-summary { margin-top:10px; font-size:15px; }
  .profile-avatar { width:86px; height:86px; }
+ .home-page .introduction { padding-bottom:20px; }
+ .writing-summary { padding:15px 18px; gap:12px; margin-bottom:30px; font-size:12px; }
+ .writing-summary dl>div+div { margin-left:18px; padding-left:18px; }
+ .writing-summary dd { font-size:21px; }
+ .writing-summary dd span { font-size:12px; }
+ .summary-months { display:none; }
+ .summary-link { gap:4px; }
  .social-links { gap:3px; margin-top:11px; }
  .page-heading { align-items:flex-start; }
  .writing-page .page-heading { flex-direction:row; align-items:center; gap:14px; }
@@ -471,7 +492,10 @@ html { scroll-padding-top:108px; }
  .about-stats { gap:18px; }
 }
 @media(max-width:380px){
- .post-meta { column-gap:5px; }
+ .writing-summary { padding-inline:15px; }
+ .writing-summary dl>div+div { margin-left:14px; padding-left:14px; }
+ .summary-link { font-size:0; gap:0; }
+ .post-meta { --meta-gap:5px; }
  .post-list-cards .post-link,.post-list-cards .post-row:first-child .post-link { padding:18px 15px; }
  .writing-stats { grid-template-columns:repeat(2,1fr); gap:20px 10px; }
  .writing-stats>div:nth-child(3) { border:0; padding-left:0; }

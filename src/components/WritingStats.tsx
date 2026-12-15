@@ -1,17 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { ArrowRight, CalendarDays } from 'lucide-react'
-import CommentCount from '@/components/CommentCount'
+import PostCounts from '@/components/PostCounts'
+import { postUrl } from '@/lib/post-url'
 import { Badge } from '@/components/ui/badge'
 import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { Separator } from '@/components/ui/separator'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { buildYearMonths, getDefaultWritingYear, getMonthStats, getWritingYears, todayInShanghai } from '@/lib/monthly'
+import { buildYearMonths, getDefaultWritingYear, getMonthStats, getWritingYears, monthLevel, todayInShanghai } from '@/lib/monthly'
 import { cn } from '@/lib/utils'
 import type { PostSummary } from '@/lib/types'
-
-const monthLevel = (count: number) => count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 9 ? 3 : 4
 
 export default function WritingStats({ posts, asOf = todayInShanghai() }: { posts: PostSummary[]; asOf?: string }) {
   const [today, setToday] = useState(asOf)
@@ -80,7 +79,26 @@ export default function WritingStats({ posts, asOf = todayInShanghai() }: { post
     </section>
     <section className="month-detail" aria-live="polite" aria-label="选中月的文章">
       <div className="month-detail-heading"><h2>{year} 年 {selected.month} 月</h2><Badge variant="secondary">{selected.count} 篇文章</Badge></div>
-      {selected.count > 0 ? <div className="post-list post-list-compact">{selected.posts.map(post => <article className="post-row" key={post.id}><a className="post-link" href={`/posts/${encodeURIComponent(post.id)}/`}><div className="post-row-content"><h3>{post.title}</h3><div className="post-meta"><time dateTime={post.date}>{post.date.replaceAll('-', '.')}</time>{post.category && <><span aria-hidden="true">·</span><span>{post.category}</span></>}<span aria-hidden="true">·</span><span>{post.wordCount.toLocaleString('zh-CN')} 字</span><span aria-hidden="true">·</span><CommentCount postId={post.id} initialCount={post.commentCount} /></div></div><ArrowRight className="post-arrow" aria-hidden="true" /></a><Separator /></article>)}</div> : <Empty><EmptyHeader><EmptyMedia variant="icon"><CalendarDays /></EmptyMedia><EmptyTitle>暂无文章</EmptyTitle></EmptyHeader></Empty>}
+      {selected.count > 0 ? <div className="post-list post-list-compact">{selected.posts.map(post =>
+        <article className="post-row" key={post.id}>
+          <a className="post-link" href={postUrl(post.id)}>
+            <div className="post-row-content">
+              <h3>{post.title}</h3>
+              <div className="post-meta">
+                <time dateTime={post.date}>{post.date.replaceAll('-', '.')}</time>
+                <span className="facts-separator" aria-hidden="true">·</span>
+                <div className="post-facts">
+                  {post.category && <><span>{post.category}</span><span aria-hidden="true">·</span></>}
+                  <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
+                  <span aria-hidden="true">·</span><PostCounts postId={post.id} initialCount={post.commentCount} />
+                </div>
+              </div>
+            </div>
+            <ArrowRight className="post-arrow" aria-hidden="true" />
+          </a>
+          <Separator />
+        </article>
+      )}</div> : <Empty><EmptyHeader><EmptyMedia variant="icon"><CalendarDays /></EmptyMedia><EmptyTitle>暂无文章</EmptyTitle></EmptyHeader></Empty>}
     </section>
   </main></TooltipProvider>
 }
