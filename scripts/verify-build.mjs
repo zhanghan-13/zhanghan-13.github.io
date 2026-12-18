@@ -80,6 +80,8 @@ for (const [path, $] of documents) {
   $('.comment-count').each((_, element) => {
     const node = $(element)
     const id = node.attr('data-post-id')
+    const views = node.siblings('.view-count')
+    assert(views.text().trim() === '… 次浏览' && views.next().text() === '·', `${label}: missing static view count placeholder or separator for ${id}`)
     const expected = Object.hasOwn(snapshot, id) ? `${snapshot[id]} 条评论` : '评论'
     assert(node.clone().children().remove().end().text().trim() === expected, `${label}: incorrect static comment count for ${id}`)
   })

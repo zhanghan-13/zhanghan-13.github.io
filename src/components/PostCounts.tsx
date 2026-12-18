@@ -52,7 +52,10 @@ export default function PostCounts({ postId, initialCount, detail = false }: Pro
   }, [postId, detail])
 
   return <span className="post-counts" ref={counts}>
-    {views !== null && <><span className="view-count">{views.toLocaleString('zh-CN')} 次浏览</span><span aria-hidden="true">·</span></>}
+    <span className="view-count" title={views === null ? '暂无浏览量数据' : undefined}>
+      <span>{views?.toLocaleString('zh-CN') ?? '…'}</span> 次浏览
+    </span>
+    <span aria-hidden="true">·</span>
     <span className="comment-count" data-post-id={postId} title={hint}>
       {text}{hint && <span className="sr-only">（{hint}）</span>}
     </span>
