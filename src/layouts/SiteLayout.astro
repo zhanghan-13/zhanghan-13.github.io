@@ -45,6 +45,22 @@ const structuredData = article ? {
         const theme = localStorage.getItem('zhanghan-theme');
         document.documentElement.classList.toggle('dark', theme === 'dark');
       } catch {}
+      // Choose once while parsing, before first paint. React hydrates the unchanged
+      // static text, while a higher cached count is visible in the shadow root.
+      customElements.define('post-views', class extends HTMLElement {
+        static counts = new Map()
+        connectedCallback() {
+          const { key, initial } = this.dataset
+          if (this.shadowRoot || !key) return
+          const counts = this.constructor.counts
+          try {
+            if (!counts.has(key)) counts.set(key, Number(localStorage.getItem(key) ?? -1))
+          } catch { return }
+          const cached = counts.get(key)
+          if (!Number.isSafeInteger(cached) || cached <= Number(initial ?? -1)) return
+          this.attachShadow({ mode: 'open' }).textContent = cached.toLocaleString('zh-CN') + ' 次浏览'
+        }
+      })
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>

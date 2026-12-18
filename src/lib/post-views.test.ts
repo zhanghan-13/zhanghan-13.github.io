@@ -1,9 +1,31 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { loadPostViews } from './post-views.ts'
+import { loadPostViews, rememberPostViews, viewCacheKey } from './post-views.ts'
 
 const site = 'https://blog.example'
 const result = (count: unknown) => Response.json({ status: 'success', data: { site_pv: 999, page_pv: count } })
+
+test('view cache keeps each article’s highest confirmed count for the next visit', t => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original)
+    else Reflect.deleteProperty(globalThis, 'localStorage')
+  })
+  const data = new Map<string, string>()
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => data.set(key, value),
+  } })
+  rememberPostViews('first', 4)
+  rememberPostViews('first', 12)
+  rememberPostViews('first', 5)
+  rememberPostViews('first', Infinity)
+  rememberPostViews('empty', 0)
+  assert.equal(data.get(viewCacheKey('first')), '12')
+  assert.equal(data.get(viewCacheKey('empty')), '0')
+  Object.defineProperty(globalThis, 'localStorage', { get() { throw new Error('blocked') } })
+  assert.doesNotThrow(() => rememberPostViews('first', 13))
+})
 
 test('listing an article is read-only and zero is a valid page count', async t => {
   const fetch = t.mock.method(globalThis, 'fetch', async () => result(0))

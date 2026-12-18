@@ -3,6 +3,19 @@ import { postUrl } from './post-url.ts'
 const endpoint = 'https://events.vercount.one/api/v2/log'
 const recorded = new Map<string, Promise<number | null>>()
 
+export const viewCacheKey = (postId: string) => `zhanghan:views:v1:${postId}`
+
+// Save for the next navigation only. A late list response must not undo a newer detail count.
+export function rememberPostViews(postId: string, count: number) {
+  if (!Number.isSafeInteger(count) || count < 0) return
+  try {
+    const key = viewCacheKey(postId)
+    const previous = Number(localStorage.getItem(key) ?? -1)
+    if (Number.isSafeInteger(previous) && previous >= count) return
+    localStorage.setItem(key, String(count))
+  } catch { /* The static count is still available when storage is disabled. */ }
+}
+
 async function requestViews(url: string, record: boolean): Promise<number | null> {
   try {
     const options: RequestInit = {

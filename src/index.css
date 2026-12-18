@@ -368,12 +368,10 @@ html { scroll-padding-top:108px; }
 .social-links { gap:8px; margin:16px 0 0 -10px; }
 .social-links a svg { color:var(--foreground); }
 .intro-summary { margin-top:12px; }
-.post-meta { --meta-gap:8px; gap:6px var(--meta-gap); }
+/* Keep the metadata on local fonts so a late web font cannot move the counters. */
+.post-meta { --meta-gap:8px; gap:6px var(--meta-gap); font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif; }
 .post-facts { display:flex; align-items:center; flex-wrap:wrap; gap:inherit; }
 .post-counts { display:inline-flex; align-items:center; gap:var(--meta-gap); white-space:nowrap; }
-/* Reserve space for “99,999 次浏览” before the counter responds, including the gaps on either side. */
-.view-count { min-inline-size:calc(5.5ch + 3.25em); margin-inline:calc(2px - var(--meta-gap)); text-align:center; }
-.view-count > span { display:inline-block; min-inline-size:2ch; text-align:right; }
 .post-tags { flex-basis:auto; margin-left:auto; }
 .page-heading { align-items:center; }
 .month-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; }
