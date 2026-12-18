@@ -67,6 +67,10 @@ const snapshot = JSON.parse(readFileSync(join(dist, 'comment-counts.json'), 'utf
 const viewSnapshot = JSON.parse(readFileSync(join(dist, 'view-counts.json'), 'utf8'))
 assert(viewSnapshot.site === site, 'Unexpected site in view snapshot')
 const publishedIds = new Set(published.map(post => post.data.id))
+if (process.env.GITHUB_EVENT_NAME === 'schedule') {
+  const missing = [...publishedIds].filter(id => !Object.hasOwn(viewSnapshot.counts, id))
+  assert(!missing.length, 'Hourly refresh is missing view counts for ' + missing.join(', '))
+}
 for (const [id, count] of Object.entries(viewSnapshot.counts)) {
   assert(publishedIds.has(id) && Number.isSafeInteger(count) && count >= 0, 'Invalid published view count for ' + id)
 }
