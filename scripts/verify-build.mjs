@@ -64,7 +64,12 @@ if (process.env.BLOG_COMMENTS_TOKEN) {
 }
 for (const path of htmlPaths) documents.set(path, load(readFileSync(path, 'utf8')))
 const snapshot = JSON.parse(readFileSync(join(dist, 'comment-counts.json'), 'utf8')).counts
+const viewSnapshot = JSON.parse(readFileSync(join(dist, 'view-counts.json'), 'utf8'))
+assert(viewSnapshot.site === site, 'Unexpected site in view snapshot')
 const publishedIds = new Set(published.map(post => post.data.id))
+for (const [id, count] of Object.entries(viewSnapshot.counts)) {
+  assert(publishedIds.has(id) && Number.isSafeInteger(count) && count >= 0, 'Invalid published view count for ' + id)
+}
 for (const [id, count] of Object.entries(snapshot)) {
   assert(publishedIds.has(id) && Number.isSafeInteger(count) && count >= 0, 'Invalid published comment count for ' + id)
 }
@@ -81,7 +86,8 @@ for (const [path, $] of documents) {
     const node = $(element)
     const id = node.attr('data-post-id')
     const views = node.siblings('.view-count')
-    assert(views.text().trim() === '… 次浏览' && views.next().text() === '·', `${label}: missing static view count placeholder or separator for ${id}`)
+    const expectedViews = Object.hasOwn(viewSnapshot.counts, id) ? `${viewSnapshot.counts[id].toLocaleString('zh-CN')} 次浏览` : '浏览量'
+    assert(views.text().trim() === expectedViews && views.next().text() === '·', `${label}: incorrect static view count or separator for ${id}`)
     const expected = Object.hasOwn(snapshot, id) ? `${snapshot[id]} 条评论` : '评论'
     assert(node.clone().children().remove().end().text().trim() === expected, `${label}: incorrect static comment count for ${id}`)
   })

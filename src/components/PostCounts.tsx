@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { commentCountDisplay, useCommentState } from '@/lib/giscus'
 import { loadPostViews } from '@/lib/post-views'
 
-interface Props { postId: string; initialCount?: number; detail?: boolean }
+interface Props { postId: string; initialComments?: number; initialViews?: number; detail?: boolean }
 
-export default function PostCounts({ postId, initialCount, detail = false }: Props) {
-  const { text, hint } = commentCountDisplay(useCommentState(postId), initialCount)
-  const [views, setViews] = useState<number | null>(null)
+export default function PostCounts({ postId, initialComments, initialViews, detail = false }: Props) {
+  const { text, hint } = commentCountDisplay(useCommentState(postId), initialComments)
+  const [liveViews, setLiveViews] = useState<number | null>(null)
+  const views = liveViews ?? initialViews
+  const viewHint = views === undefined ? '暂无浏览量数据' : liveViews === null ? '上次发布时的浏览量' : undefined
   const counts = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
@@ -14,7 +16,7 @@ export default function PostCounts({ postId, initialCount, detail = false }: Pro
     let active = true
     const load = () => {
       void loadPostViews(import.meta.env.SITE, window.location, postId, detail).then(count => {
-        if (active && count !== null) setViews(count)
+        if (active && count !== null) setLiveViews(count)
       })
     }
 
@@ -52,8 +54,8 @@ export default function PostCounts({ postId, initialCount, detail = false }: Pro
   }, [postId, detail])
 
   return <span className="post-counts" ref={counts}>
-    <span className="view-count" title={views === null ? '暂无浏览量数据' : undefined}>
-      <span>{views?.toLocaleString('zh-CN') ?? '…'}</span> 次浏览
+    <span className="view-count" title={viewHint}>
+      {views === undefined ? '浏览量' : <><span>{views.toLocaleString('zh-CN')}</span> 次浏览</>}
     </span>
     <span aria-hidden="true">·</span>
     <span className="comment-count" data-post-id={postId} title={hint}>

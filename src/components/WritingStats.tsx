@@ -113,7 +113,7 @@ export default function WritingStats({ posts, asOf = todayInShanghai() }: { post
                 <div className="post-facts">
                   {post.category && <><span>{post.category}</span><span aria-hidden="true">·</span></>}
                   <span>{post.wordCount.toLocaleString('zh-CN')} 字</span>
-                  <span aria-hidden="true">·</span><PostCounts postId={post.id} initialCount={post.commentCount} />
+                  <span aria-hidden="true">·</span><PostCounts postId={post.id} initialComments={post.commentCount} initialViews={post.viewCount} />
                 </div>
               </div>
             </div>

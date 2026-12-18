@@ -21,7 +21,7 @@ const published = post.publishedAt ?? post.date
   <div class="post-facts">
     {post.category && <><a class="post-category" href={categoryUrl(post.category)}>{post.category}</a><span aria-hidden="true">·</span></>}
     <span class="word-count">{post.wordCount.toLocaleString('zh-CN')} 字</span>
-    <span aria-hidden="true">·</span><PostCounts postId={post.id} initialCount={post.commentCount} detail={detail} client:load />
+    <span aria-hidden="true">·</span><PostCounts postId={post.id} initialComments={post.commentCount} initialViews={post.viewCount} detail={detail} client:load />
   </div>
   {showTags && post.tags.length > 0 && <span class="post-tags">{post.tags.slice(0, 2).join(' / ')}</span>}
 </div>

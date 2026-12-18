@@ -9,4 +9,5 @@ export interface PostSummary extends PostTime {
   tags: string[]
   wordCount: number
   commentCount?: number
+  viewCount?: number
 }
